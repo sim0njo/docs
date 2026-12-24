@@ -9,6 +9,10 @@ Here you find the recent downloads of my projects.
     Users of v5.x.y should upgrade to at least v5.02.02 as this will solve a major bug of the web interface. 
     Users of v4.x.y.z are also advised to upgrade to the latest v5 but require to do this via 'ESP Web Installer'.
 
+- [Phc2Mqtt v5.04.05 for ESP32 WROVER 4Mb/8Mb (partition v3)](https://sim0njo.github.io/install/e32Phc2Mqtt4Mb/e32P2M-4Mb-pV3-v5.04.05.bin)  
+   Fix {%endif%} for HA binary_sensor MQTT discovery.  
+   Line up webserver password length with 31 chars in user interface.  
+
 - [Phc2Mqtt v5.04.03 for ESP32 WROVER 4Mb/8Mb (partition v3)](https://sim0njo.github.io/install/e32Phc2Mqtt4Mb/e32P2M-4Mb-pV3-v5.04.03.bin)  
    Fix ip-address last digit reporting via LEDs.  
 
