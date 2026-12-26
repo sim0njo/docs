@@ -57,11 +57,11 @@ markdown_extensions:
 
 nav:
   - Manuals:
-    - User Manual v4.x.y.z: Phc2Mqtt.md
-    - User Manual v5.x.y: Phc2MqttV5.md
-#   - c3MultiIo Module: c3MultiIoV5.md
+    - Phc2Mqtt v4.x.y.z: Phc2Mqtt.md
+    - Phc2Mqtt v5.x.y: Phc2MqttV5.md
     - Phc Modules: PhcModules.md
     - Simple Rule Server: SimpleRuleServer.md
+#   - c3MultiIo Module: c3MultiIoV5.md
 #   - PCB Production Info: P2mGerbers.md
 #   - Upgrading.md
 #  - Windows&Linux Projects:
