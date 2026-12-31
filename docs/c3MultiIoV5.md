@@ -198,7 +198,7 @@ Click on a button to enter the related configuration page.
 
 ###Configure Device
 
-<img style="float:right;width:352px;height:405px" src="../img/mio-config-device.jpg"></img>
+<img style="float:right;width:350px;height:400px" src="../img/mio-config-device.jpg"></img>
 
 - **Device Name**: Max 31 characters. Defaults to 'p2m_xxxxxx' (where xxxxxx is part of the MAC address), this name will be used throughout
 c3Mio for things as SSID in case of AP network mode and in HA advertising.  
@@ -276,7 +276,7 @@ Some of them generate serious overhead so they must remain inactive as much as p
 
 To provide the usable and necessary feedback to the user we suggest below settings:
 
-<img style="float:right;width:352px;height:408px" src="../img/mio-config-logr.jpg"></img>
+<img style="float:right;width:350px;height:240px" src="../img/mio-config-logr.jpg"></img>
 
 - **Serial Loglevel**: Set to '0 None' for normal operation, serial logging is sent over the USB connection of the ESP32 DevkitC.  
 
@@ -298,7 +298,7 @@ When the MQTT client receives published messages, it will offer them to the diff
 it is upto them to determine whether to use the message or not.
 &nbsp;
 
-<img style="display:block;float:right;width:352px;height:668px" src="../img/mio-config-mqtc.jpg"></img>  
+<img style="display:block;float:right;width:350px;height:715px" src="../img/mio-config-mqtc.jpg"></img>  
 
 - **Broker IP Address/Broker IP Port**: Mandatory. Enter the MQTT Broker IP address and port (default 1883).  
 
@@ -417,7 +417,7 @@ c3Mio can advertise selected PHC input/output channels to Home Assistant in an e
 refer to [Advertising to Home Assistant](#advertising-to-home-assistant) for detailed explanation.
 
 
-<img style="float:right;width:352px;height:340px" src="../img/mio-config-ha-disco.jpg"></img>
+<img style="float:right;width:350px;height:345px" src="../img/mio-config-ha-disco.jpg"></img>
 
 - **Discovery Topic Prefix**: The prefix of the topic to which to publish MQTT messages.  
 
