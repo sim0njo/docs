@@ -253,7 +253,7 @@ Change the Wifi settings to the correct values, save them and reboot c3Mio to re
 ###Configure Logging
 c3Mio has extensive logging features that enable you to monitor device behaviour, but also to give you support in case of problems.
 
-Some of them generate serious overhead so they must remain inactive as much as possible and should only be set when asked by support team.
+Some of them generate serious overhead so they must remain inactive as much as possible and should only be set when asked by support engineer.
 
 To provide the usable and necessary feedback to the user we suggest below settings:
 
@@ -341,9 +341,9 @@ The left module supports 8 outputs that can eiter operate as 8 individual output
 
 <img style="float:right;width:350px;height:430px" src="../img/mio-config-modl.jpg"></img>
 
-- **Admin State**: Enables or disables the left side output module, changing this value requires a module reboot.  
+- **Admin State**: Enable/disable the left side output module, changing this value requires a module reboot.  
 
-- **Mode**: Select the mode in which the left output module will operate, either outputs or shutters. The address will always be 0.  
+- **Mode**: Select the mode in which the left output module will operate, either outputs or shutters. The address will always be 0. Changing this value requires a module reboot.  
 
 - **Reporting Format**: The reporting format, see below.  
 
@@ -362,7 +362,14 @@ The MQTT client will prepend '&lt;tx-topic-prefix>/' to the topic explained belo
 
 
 ###Configure middle module
-The middle module represents the 16 input channels, it is referenced as 'imd.2'.
+The middle module represents the 16 input channels, it is referenced as 'imd.2'. Each channel will monitor it's input and
+report events as they are detected:  
+- ingt0  button pressed
+- outlt1 button released less than 1 second after pressing it
+- ingt1  button pressed for 1 second
+- outlt2 button released less then 2 seconds after pressing it
+- ingt2  button pressed for 2 seconds
+- out    button released
 
 <img style="float:right;width:350px;height:430px" src="../img/mio-config-modm.jpg"></img>
 
@@ -412,8 +419,7 @@ The MQTT client will prepend '&lt;tx-topic-prefix>/' to the topic explained belo
 
 
 ####Reporting Formats
-**xPhcLogd compatible**: This format equals the reporting done by the xPhcLogd tool,
-it reports each channel change separately.
+**xPhcLogd compatible**: This format reports each channel change separately.
 
 This can lead to a storm of reports when requesting the status of a module, 
 for example an output module will have all 8 outputs reported, a shutter module all 4 outputs and an input module all 16 inputs.
@@ -438,13 +444,13 @@ Examples:
 ```
 topic=evt/imd.0 data={"in0":"ingt0"}
 topic=sta/omd.0 data={"out0":"on","out1":"off","out2":"off","out3":"on","out4":"off","out5":"off","out6":"off","out7":"off"}
-topic=cmd/omd.0 data={out3:on.0.300}
+topic=cmd/omd.0 data={"out3":"on.0.300"}
 ```
 To see the differences you can later on observe them in the [Web Console](#web-console).  
 
 
-###Configure STM HA Discovery
-c3Mio can advertise selected PHC input/output channels to Home Assistant in an easy and repeatable way, 
+###Configure HA Discovery
+c3Mio can advertise configured input/output channels to Home Assistant in an easy and repeatable way, 
 refer to [Advertising to Home Assistant](#advertising-to-home-assistant) for detailed explanation.
 
 
@@ -463,14 +469,12 @@ refer to [Advertising to Home Assistant](#advertising-to-home-assistant) for det
   
 
 
-
-
 ###c3Mio Cmd Reference
 
 By clicking on a hyperlink in this page you will get a list of commands applicable to the clicked item in the text area below.
 
 <b style="color:red">Note:</b>
-Commands related to input (in%/ir%/im%/il%) and feedback (fb%) channels are not available in PassiveSTMv3 mode as the STMD
+Commands related to input (in%) channels are not available in PassiveSTMv3 mode as the STMD
 does not handle them.
 
 These commands can be executed by publishing an MQTT message to '&lt;rx-topic-prefix&gt;/cmd/ccmd' where the data part contains the commands.
