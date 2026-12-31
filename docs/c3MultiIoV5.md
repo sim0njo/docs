@@ -16,7 +16,6 @@ description: Phc2Mqtt v5.x.y
 | HTTP | HyperText Transfer Protocol, runs on top of TCP in a request-reponse model
 | MQTT | A compact telemetry protocol typically used in IoT applications, runs over TCP
 | PCB | Printed Circuit Board, a non-conductive material with copper patterns on 1 or 2 sides to interconnect electronic components
-| WT32 ETH01 EVO |  The ESP32 C3 single RISC V core module with Wifi and Ethernet, 4Mb flash memory
 | c3Mio | The combination of the hardware and software that make up the functionality of c3MultiIo
 | Sub-system | A functional part of c3Mio that performs a certain task and is under supervision of c3Mio
 | NVS | Non-volatile storage, a part of memory that stores data and settings permanently, even when power fails
@@ -200,7 +199,7 @@ Click on a button to enter the related configuration page.
 
 <img style="float:right;width:350px;height:400px" src="../img/mio-config-device.jpg"></img>
 
-- **Device Name**: Max 31 characters. Defaults to 'p2m_xxxxxx' (where xxxxxx is part of the MAC address), this name will be used throughout
+- **Device Name**: Max 31 characters. Defaults to 'mio_xxxxxx' (where xxxxxx is part of the MAC address), this name will be used throughout
 c3Mio for things as SSID in case of AP network mode and in HA advertising.  
 
 - **Web Admin Password**: Max 31 characters. You can specify a password to protect web access to c3Mio, in this case you need to logon to c3Mio
