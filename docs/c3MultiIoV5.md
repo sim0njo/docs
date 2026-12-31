@@ -71,16 +71,8 @@ The top PCB is the controller consisting of a WT32-ETH01-EVO module with a singl
 
 ###Version 1.0
 
-###Version 1.3
-This version has a separate mainboard and a plugon physical user interface (PUI). The mainboard contains the ESP32-DevkitC,
-a 230V power supply to make P2M independent of the PHC bus, and has provisions to hold an optional battery backed RTC (realtime clock) module.
-
-The PUI is plugged onto 2 raising connectors and carries the red and blue LED's, 2 extra buttons and an optional OLED display (8 lines x 16 chars).
-
-It still fits in a 3MOD DIN-rail housing. If the housing has a red transparent top cover then it is better to remove it as this blocks blue light.
-
 <img style="float:right;width:226px;height:580px" src="../img/p2m-pcb-v1.3.jpg"></img>
-**Main PCB**  
+**Power PCB**  
 
 - BUS1/BUS2 are the PHC module bus connectors  
 - 2-pin header at top/center labeled 'PWR'  
@@ -94,7 +86,7 @@ It still fits in a 3MOD DIN-rail housing. If the housing has a red transparent t
 &nbsp;  
 &nbsp;  
 
-**PUI PCB**  
+**Controller PCB**  
 
 - Two buttons on the top labeled 'B1' and 'B2'  
 - An optional OLED display (8 x 16)  
@@ -105,72 +97,6 @@ It still fits in a 3MOD DIN-rail housing. If the housing has a red transparent t
     P2M is configured by default to power from the internal power supply, 
     if you want to power it via USB you need to remove the cap from the PWR connector first (top/center on main PCB).
 
-###Version 2.2/2.3 (jul-2022)
-This version has a single mainboard that contains the ESP32-DevkitC-VE, it's form maximalizes the board space available
-while fitting in a custom 3D printed 2MOD DIN-rail housing.
-
-It draws power from the PHC power supply by means of a DC/DC convertor and the RTC (realtime clock) is powered by a CR1220 replacable battery. 
-
-<img style="float:right;width:290px;height:450px" src="../img/p2m-pcb-v2.x.jpg"></img>
-
-- BUS1/BUS2 are the PHC module bus connectors  
-- 2-pin header at top/center labeled 'PWR'  
-- 2-pin header at top/center labeled 'SPLIT'  
-- ESP32-DevkitC is the dual core CPU module  
-- Multicolor red/green/blue LED on the right  
-- Pushbutton on the right labeled 'WIFI'  
-- Pushbutton on the right labeled 'EN'  
-&nbsp;  
-&nbsp;  
-&nbsp;  
-&nbsp;  
-&nbsp;  
-&nbsp;  
-!!! warning 
-    The P2M module is configured by default to power from the PHC module bus 24V (PWR jumper installed), 
-    if you want to power it via USB 5V using the ISP connector, you need to remove the cap from the PWR jumper first (top/center on PCB).
-
-!!! warning 
-    The P2M module is configured by default to connect the 24V lines of both BUS1/BUS2 connectors by means of the SPLIT jumper,
-    if needed you can remove the cap from the jumper to create 2 separate 24V segments.
-
-<p align="center">
-<img src="../img/p2m-v2.3.jpg" width="512" height="384"></td>
-</p>
- 
-
-###Version 3.1/3.2 (jan-2025)
-This version has a single mainboard that contains the LilyGo T-ETH Lite board supporting Ethernet and Wifi, it's form maximalizes the board space available
-while fitting in a custom 3D printed 2MOD DIN-rail housing.
-
-It draws power from the PHC power supply by means of a DC/DC convertor and the RTC (realtime clock) is powered by a CR1220 replacable battery. 
-
-<img style="float:right;width:290px;height:450px" src="../img/p2m-pcb-v3.x.jpg"></img>
-
-- BUS1/BUS2 are the PHC module bus connectors  
-- 2-pin jumper at top/center labeled 'PWR'  
-- 2-pin jumper at top/center labeled 'SPLIT'  
-- LilyGo T-Eth Lite module with ESP32 WROVER and Ethernet  
-- Multicolor red/green/blue LED on the right  
-- Pushbutton on the right labeled 'WIFI'  
-- Pushbutton on the right labeled 'EN'  
-&nbsp;  
-&nbsp;  
-&nbsp;  
-&nbsp;  
-&nbsp;  
-&nbsp;  
-!!! warning 
-    The P2M module is configured by default to power from the PHC module bus 24V (PWR jumper installed), 
-    if you want to power it via USB 5V using the ISP connector, you need to remove the cap from the PWR jumper first (top/center on PCB).
-
-!!! warning 
-    The P2M module is configured by default to connect the 24V lines of both BUS1/BUS2 connectors by means of the SPLIT jumper,
-    if needed you can remove the cap from the jumper to create 2 separate 24V segments.
-
-<p align="center">
-<img src="../img/p2m-v3.2.jpg" width="512" height="384"></td>
-</p>
  
 
 ##Admin-State vs Oper-State
