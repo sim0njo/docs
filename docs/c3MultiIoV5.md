@@ -184,7 +184,7 @@ Configuration and management of MIO can be done via a web interface by entering 
 
 ###Main Menu
 
-<img style="float:right;width:352px;height:294px" src="../img/p2m-main-menu.jpg"></img>
+<img style="float:right;width:352px;height:294px" src="../img/mio-main-menu.jpg"></img>
 
 The homepage of MIO is the main menu as shown on the right.
 
@@ -207,7 +207,7 @@ Click on a button to enter the related configuration page.
 
 ###Configure Device
 
-<img style="float:right;width:352px;height:405px" src="../img/p2m-config-device.jpg"></img>
+<img style="float:right;width:352px;height:405px" src="../img/mio-config-device.jpg"></img>
 
 - **Device Name**: Max 31 characters. Defaults to 'p2m_xxxxxx' (where xxxxxx is part of the MAC address), this name will be used throughout
 MIO for things as SSID in case of AP network mode and in HA advertising.  
@@ -233,7 +233,7 @@ But you can choose whatever you want.
 
 ###Configure Network
 
-<img style="float:right;width:352px;height:304px" src="../img/p2m-config-netw-v5.jpg"></img>
+<img style="float:right;width:352px;height:304px" src="../img/mio-config-netw.jpg"></img>
 
 - **Preferred Network Mode**: Here you can select the preferred mode of network connectivity AP/STA/ETH.  
 
@@ -282,7 +282,7 @@ Some of them generate serious overhead so they must remain inactive as much as p
 
 To provide the usable and necessary feedback to the user we suggest below settings:
 
-<img style="float:right;width:352px;height:408px" src="../img/p2m-config-logr.jpg"></img>
+<img style="float:right;width:352px;height:408px" src="../img/mio-config-logr.jpg"></img>
 
 - **Serial Loglevel**: Set to '0 None' for normal operation, serial logging is sent over the USB connection of the ESP32 DevkitC.  
 
@@ -309,7 +309,7 @@ When the MQTT client receives published messages, it will offer them to the diff
 it is upto them to determine whether to use the message or not.
 &nbsp;
 
-<img style="display:block;float:right;width:352px;height:668px" src="../img/p2m-config-mqtc-v5.jpg"></img>  
+<img style="display:block;float:right;width:352px;height:668px" src="../img/mio-config-mqtc.jpg"></img>  
 
 - **Broker IP Address/Broker IP Port**: Mandatory. Enter the MQTT Broker IP address and port (default 1883).  
 
@@ -336,7 +336,7 @@ after reading it you will know that SRSD needs events to trigger rules that lead
 - MQTT events: can be initiated by publishing messages to any of below <b>RX Topic Prefixes</b>  
 - STMD events: can be initiated by enabling them in [Configure STM Reporting](#configure-stm-reporting).
 
-<img style="float:right;width:352px;height:584px" src="../img/p2m-config-srsd.jpg"></img>
+<img style="float:right;width:352px;height:584px" src="../img/mio-config-srsd.jpg"></img>
 
 - **RX Topic Prefixes**: Enter upto 4 topic prefixes of max 24 characters. On startup SRSD will subscribe to each '&lt;rx-topic-prefix>/#'
 to receive messages from the MQTT broker. When SRSD stops it will unsubscribe from each '&lt;rx-topic-prefix>/#'.  
@@ -367,18 +367,11 @@ now the new rules will be put in service by removing the old rules and replacing
 During this process SRSD will not be available, but albeit this is a very short period.
 
 
-###Configure PHC Interfaces
-MIO provides a number of PHC interfaces serving different purposes.
-
-<img style="float:right;width:352px;height:616px" src="../img/p2m-config-phc-itfs.jpg"></img>
-
-
-
-###Configure STM Reporting
+###Configure left module
 The STMD reporting sub-system is the one looking at all the binary packets that are sent over the PHC module bus it is attached to,
 and which reports them in readable format based on the module-list.
 
-<img style="float:right;width:352px;height:328px" src="../img/p2m-config-repd.jpg"></img>
+<img style="float:right;width:352px;height:328px" src="../img/mio-config-modl.jpg"></img>
 
 - **Reporting Format**: The reporting format, see below.  
 
@@ -400,33 +393,29 @@ The MQTT client will prepend '&lt;tx-topic-prefix>/' to the topic explained belo
 
 ####Reporting Formats
 **xPhcLogd compatible**: This format equals the reporting done by the xPhcLogd tool,
-and reports a change on each channel separately.
+it reports each channel change separately.
 
-This can lead to a storm of reports because STMD reports each channel the first time a PHC module is seen, 
-for example an output module will have all 8 outputs reported.
+This can lead to a storm of reports when requesting the status of a module, 
+for example an output module will have all 8 outputs reported, a shutter module all 4 outputs and an input module all 16 inputs.
 ```
-topic=boo/<mod>.<addr>        data=[<value>]
 topic=evt/<mod>.<addr>.<chan> data=<event>
 topic=sta/<mod>.<addr>.<chan> data=<state>
 topic=cmd/<mod>.<addr>.<chan> data=<cmd> *[.<parm>]
 ```
 Examples:
 ```
-topic=boo/omd.0      data=
 topic=evt/imd.0.in0  data=ingt0
 topic=sta/omd.0.out3 data=1
 topic=cmd/omd.0.out3 data=ontimed.300
 ```
-**JSON format**: This format groups reportable items per PHC module in JSON syntax using key/value pairs:
+**JSON format**: This format groups reportable items per module in JSON syntax using key/value pairs:
 ```
-topic=boo/<mod>.<addr> data={ [attrib:<value>]                  }
 topic=evt/<mod>.<addr> data={ <chan>:<event> *[,<chan>:<event>] }
 topic=sta/<mod>.<addr> data={ <chan>:<state> *[,<chan>:<state>] }
 topic=cmd/<mod>.<addr> data={ <chan>:<cmd> *[.<parm>]           }
 ```
 Examples:
 ```
-topic=boo/omd.0 data={}
 topic=evt/imd.0 data={"in0":"ingt0"}
 topic=sta/omd.0 data={"out0":1,"out1":0,"out2":0,"out3":1,"out4":0,"out5":0,"out6":0,"out7":0}
 topic=cmd/omd.0 data={out3:ontimed.300}
@@ -438,10 +427,8 @@ To see the differences you can later on observe them in the [Web Console](#web-c
 MIO can advertise selected PHC input/output channels to Home Assistant in an easy and repeatable way, 
 refer to [Advertising to Home Assistant](#advertising-to-home-assistant) for detailed explanation.
 
-Starting with v5.03.05 we removed the <b>HA Core Version</b> and <b>Discovery Mode</b> settings and always report selected channels under 1 Phc2Mqtt device container.
 
-
-<img style="float:right;width:352px;height:340px" src="../img/p2m-config-ha-disco-v5-3.jpg"></img>
+<img style="float:right;width:352px;height:340px" src="../img/mio-config-ha-disco.jpg"></img>
 
 - **Discovery Topic Prefix**: The prefix of the topic to which to publish MQTT messages.  
 
@@ -458,7 +445,7 @@ Starting with v5.03.05 we removed the <b>HA Core Version</b> and <b>Discovery Mo
 
 
 
-###PHC Cmd Reference
+###MIO Cmd Reference
 
 By clicking on a hyperlink in this page you will get a list of commands applicable to the clicked item in the text area below.
 
@@ -475,7 +462,7 @@ These commands can also be executed by entering them in the Web Console command 
 
 
 ###Firmware Upgrade
-<img style="float:right;width:352px;height:208px" src="../img/p2m-fw-upgrade.jpg"></img>
+<img style="float:right;width:352px;height:208px" src="../img/mio-fw-upgrade.jpg"></img>
 MIO supports OTA (over-the-air) firmware upgrades, this means that you can upload a new firmware file via a webpage,
 after which MIO will execute the new firmware when it boots.
 
@@ -499,7 +486,7 @@ The smaller window near the bottom is the command-line, you can enter commands h
 enter the commands as listed in [PHC Cmd Reference](#phc-cmd-reference).
 
 <p align="center">
-<img src="../img/p2m-web-console.jpg" width="980" height="600"></td>
+<img src="../img/mio-web-console.jpg" width="980" height="600"></td>
 </p>
 
 
