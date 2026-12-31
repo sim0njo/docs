@@ -189,51 +189,10 @@ Before connecting P2M to your PHC system, it is recommended that you perform at 
 
 - [Configure MQTT Client](#configure-mqtt-client)  
 
-- [Configure PHC Interfaces](#configure-phc-interfaces) and put PHC Mgmt Interface Admin State to 'Enabled', then press Save  
-
 - [Configure STM Daemon](#configure-stm-daemon) and put Admin Mode to 'Proxy' under Configuration, then press Save
 
 - Reboot the module to let changes take effect    
 
-- Create a project in the PEHA Systemsoftware v3 that contains:  
-  -- an STM v3 and enter the IP address for Phc2Mqtt module  
-  -- all modules present in your PHC system  
-
-- In PEHA Systemsoftware goto Transfer window:
-  --  press Start to transfer the project to Phc2Mqtt  
-  -- watch all steps turn green  
-
-- Goto [Configure STM Daemon](#configure-stm-daemon) to verify the list of modules  
-
-After that you power it down and continue with the next step.
-
-###Connecting P2M to your PHC system
-
-- Turn off your PHC system and make sure it is no longer powered.
-
-- If you intend to run in <b>Proxy</b> mode, then chain P2M in the PHC module bus by removing a 6-wire cable from a PHC module/STM
-and plugging it in <b>CN1/BUS1</b> on P2M.
-Then plug a new 6-wire cable with 2 RJ11 connectors in <b>CN2/BUS2</b> of P2M and back in the PHC module/STM to complete the chain.
-
-- Make some space and place P2M onto the DIN rail such that it is mechanically stable.
-
-<div style="display:flex;align-items:center;justify-content:center;">
-<img src="../img/p2m-setup-proxy.jpg" width="557" height="464"></td>
-</div>
-
-- If you intend to run in <b>PassiveSTMv3</b> mode, then remove the real STM from your system and connect P2M with the existing 6-wire cables.
-
-- Place P2M onto the free space on the DIN rail such that it is mechanically stable.
-
-<div style="display:flex;align-items:center;justify-content:center;">
-<img src="../img/p2m-setup-passive.jpg" width="557" height="464"></td>
-</div>
-
-- Power on P2M and your PHC system.
-
-- You will see the red power LED on the ESP32-DevkitC turn on.
-
-- P2M will start up an connect to your local network.
 
 
 ##Web Interface
@@ -428,96 +387,7 @@ During this process SRSD will not be available, but albeit this is a very short 
 P2M provides a number of PHC interfaces serving different purposes.
 
 <img style="float:right;width:352px;height:616px" src="../img/p2m-config-phc-itfs.jpg"></img>
-####PHC Management Interface  
 
-This interface is used to configure P2M with project data from the Systemsoftware v3 using XMLRPC as transfer protocol.
-
-- **Management STM Address**: This should match the STM address as defined in your project in the Systemsoftware, by default this is 0.
-
-- **Admin State**: Enable/disable the management interface of P2M.
-
-- **Save**: Press this button to save settings, changes take effect after rebooting P2M.
-
-####PHC External Client  
-
-This interface is used to send commands to a remote STM module (v1/v2/v3) when P2M is running in Proxy mode.
-
-- **Remote STM Mode**: Select the appropriate remote STM in your PHC system.  
-
-- **Remote STM IP Address/Remote STM IP Port**: IP address and port on which the remote STM in your PHC system is reachable.
-
-For an STMv3 this is the STM&#39;s IP address and port will be 6680.
-
-For an STMv1/v2 this will be the IP address of the IP-2-RS232 convertor,
-the port depends on the settings of the convertor which must be in TCP server mode.  
-
-- **Remote STM Mgmt Address**: This is the remote STM management address as defined in the Systemsoftware for the remote STM, normally this is 0.  
-
-- **Admin State**: Enable/disable the PHC external client.  
-
-- **Save**: Press this button to save settings, changes take effect after rebooting P2M.
-
-
-###Configure STM Deamon
-The STM Deamon (STMD) is the heart of P2M which coordinates activities to/from the PHC system,
-it relies on project configuration data received via the [PHC Management Interface](#phc-management-interface).
-
-This project config data is stored in 2 files:  
-- project.prg: Contains the functional/basic programming of your project in compiled binary form.  
-- project.zip: Contains the metadata of your project in zipped format, it is an exact copy of project.zpfx as created by
-the Systemsoftware.
-
-This ZIP file contains a number of files, but P2M is only interested in project.ppfx, which contains an XML formatted
-list of PHC modules present in your PHC system. STMD extracts and parses this XML file to build a module-list which is needed for correct operation
-of the reporting and command handling sub-systems.
-
-To transfer the project data:  
-- Enable the PHC Management Interface and reboot P2M to let changes take effect.  
-- Open your project.zpfx file in the v3.2.8 Systemsoftware and goto the properties of the STM in your project.  
-- Enter the P2M IP address, press 2x TAB and you should notice that version 3.30 is reported in a green background.  
-- Goto the transfer window of the v3.2.8 Systemsoftware and press <b>Start</b>, the project data will be transfered to P2M, you can observe this in the <b>Web Console</b>.
-
-
-The STMD will automatically extract project.ppfx after the project data is transferred and will rebuild the module-list by parsing project.ppfx. 
-It will also generate metadata describing your PHC system that can be sent out via MQTT (advertise) such that Home Assistant (HA) can discover it.
-
-&nbsp;
-
-<img style="float:right;width:352px;height:489px" src="../img/p2m-config-stmd-v5.jpg"></img>
-
-- **Admin Mode**:
-
-'Proxy': In this mode STMD analyzes packets on the PHC module bus and reports events/status via the MQTT client,
-it also relays commands coming in from MQTT client to the real (remote) STM in your PHC system via the External Client interface.
-
-'PassiveSTMv3': In this mode STMD replaces the real STM of your PHC system, it is the master of the PHC module bus and communicates directly with
-the PHC modules. Commands coming in from MQTT client will be validated, converted to binary format and sent to the PHC module bus,
-events coming from PHC modules are reported to MQTT client and/or Simple Rule Server.
-Please note that the basic/functional programming defined in the SystemSoftware is NOT executed.
-
-
-- **Module-List**:
-
-The window below lists all PHC modules as known in your project, the left column is the logical module type that will be used in reporting/commands,
-the right column is the physical module type which is more detailed.
-
-Both reporting and command handling sub-systems use this module-list to correctly convert PHC module bus binary packets to/from readable format.
-
-When STMD sees activity from PHC modules not in the module-list, it will add them with the default module type depending on the PHC module address.
-Note that this may lead to wrong interpretation of module packets and wrong commands offered. So make your PHC project in the SystemSoftware as accurate as
-possible to avoid issues.
-```
-Address 0x00-0x1F : imd
-        0x20-0x3F : uim
-        0x40-0x5F : omd
-        0x60-0x7F : amd
-        0x80-0x9F : ebs
-        0xA0-0xBF : dim
-```  
-
-- **Save**: Press this button to save settings, [reboot](#reboot) P2M to let changes take effect.  
-
-- **Download Config**: Here you can download the generated configuration file for reference.  
 
 
 ###Configure STM Reporting
@@ -562,20 +432,6 @@ topic=boo/omd.0      data=
 topic=evt/imd.0.in0  data=ingt0
 topic=sta/omd.0.out3 data=1
 topic=cmd/omd.0.out3 data=ontimed.300
-```
-**Text format**: This format groups reportable items per PHC module in plain text using key/value pairs:
-```
-topic=boo/<mod>.<addr> data=[attrib:<value>]
-topic=evt/<mod>.<addr> data=<chan>:<event> *[,<chan>:<event>]
-topic=sta/<mod>.<addr> data=<chan>:<state> *[,<chan>:<state>]
-topic=cmd/<mod>.<addr> data=<chan>:<cmd> *[.<parm>]
-```
-Examples:
-```
-topic=boo/omd.0 data=
-topic=evt/imd.0 data=in0:ingt0
-topic=sta/omd.0 data=out0:1,out1:0,out2:0,out3:1,out4:0,out5:0,out6:0,out7:0
-topic=cmd/omd.0 data=out3:ontimed.300
 ```
 **JSON format**: This format groups reportable items per PHC module in JSON syntax using key/value pairs:
 ```
@@ -634,20 +490,6 @@ These commands can also be executed by entering them in the Web Console command 
 </p>
 
 
-###File Maintenance
-<img style="float:right;width:352px;height:320px" src="../img/p2m-file-maint.jpg"></img>
-In this menu you can download or clear/delete files:  
-
-- **Download File**: Select the desired file in the dropdown list, then click <b>Download File</b> to start download to your PC.  
-
-- **Clear File**: Select the desired file in the dropdown list, then click <b>Clear File</b>. You will be prompted to confirm the clear action.
-&nbsp;  
-&nbsp;  
-&nbsp;  
-&nbsp;  
-&nbsp;  
-
-
 ###Firmware Upgrade
 <img style="float:right;width:352px;height:208px" src="../img/p2m-fw-upgrade.jpg"></img>
 P2M supports OTA (over-the-air) firmware upgrades, this means that you can upload a new firmware file via a webpage,
@@ -686,29 +528,20 @@ After a few seconds the webpage will be redirected to P2M's homepage.
 
 ##Additional Info
 
-###Advertising your PHC system to Home Assistant
-Home Assistant (HA) is a leading automation integrator and P2M is providing an easy and repeatable way to advertise the capabilities of your
-PHC system to HA. This is done by publishing configuration data of selected channels via MQTT to the HA discovery topic.
-
-From v5.03.05 on we added the <b>Module Device Name</b> (see Configure Device -> Device Name) to all channel entity-id's, this makes the entity-id's unique accross
-multiple P2M devices on the same HA installation. 
+###Advertising channels to Home Assistant
+Home Assistant (HA) is a leading automation integrator and MIO is providing an easy and repeatable way to advertise it's channels
+to HA. This is done by publishing configuration data of selected channels via MQTT to the HA discovery topic.
 
 For instance, you have a 'p2mLive' which represents the live PHC system and a 'p2mTest' that is used for testing purposes (although this can also be another live system),
 this will generate different entity-id's for a similar module/channel combination. I.e. 'p2mLive_omd_0_out0' versus 'p2mTest_omd_0_out0'.
-
-This new implementation requires you to re-transfer your project from SystemSw to P2M, as all advertising metadata inside P2M is generated at that time.
-
 
 
 **Which channels can be advertised?**  
 Actually any input and output channel and also function buttons.
 
 **How to enable this?**
+Via Web Console configuration commands
 
-- PHC Systemsoftware 3.x.y -> PHC Components -> Module -> Channel: check the 'Visualize' box and provide a meaningful description in 'Description' for each channel you want to advertise.
-- PHC Systemsoftware 3.x.y -> Transfer Project: press the Start button to transfer the project to P2M which will generate advertising data.
-- P2M Main Menu -> Configure -> Configure STM Reporting: set Reporting Format to 'xPhcLogd compatible' and Data Format to 'Binary'.
-- P2M Main Menu -> Configure -> Configure STM HA Advertising: select 'device' or 'component' mode and press 'Advertise Now'.
 
 **What is advertised?**  
 Per channel a number of methods and/or properties are advertised.
@@ -735,12 +568,6 @@ Properties:
 Default state mapping per channel type:  
 -- **in%**: events 'ingt0'/'ingt1'/'ingt2' report as 'on', events 'outlt1'/'outgt1'/'out' report as 'off'
 
--- **il%**: event 'bright' reports as 'on', event 'dark' reports as 'off'
-
--- **im%**: event 'start' reports as 'on', event 'stop' reports as 'off'
-
--- **ir%**: events 'onoffin'/'upin'/'downin' report as 'on', events 'onoffout'/'upout'/'downout' report as 'off'
-
 Property/method override samples:  
 -- An input monitoring the open/close state of a door, you could change the representation to a door as follows:
 
@@ -749,14 +576,6 @@ Property/method override samples:
 -- Similar, you can invert the on/off state determination with following construct: 
 
   {"desc":"Front Door","dc":"door","invert":1}
-
--- For a movement detector (ie bwm.0.im0) you can do following: 
-
-  {"desc":"Movement Hall","dc":"motion"}
-
--- For a light detector (ie bwm.0.il2)  you can do following: 
-
-  {"desc":"Movement Hall","dc":"light"}
 
 
 ***Output Channels***  
@@ -826,51 +645,6 @@ Property/method override samples:
   {"desc":"Livingroom Shutter","up":"delayedup.0.0.0.200","down":"delayeddowntip.0.0.0.200.30"}
 
 
-- **Input modules LED** (i.e. imd.0.led0):
-
-**A**re advertised as 'light' component with following properties and methods.
-
-Properties:  
--- **icon**: overrides the default icon linked to the entity, select one from the list found when clicking on the entity in Home Assistant dashboard -> Settings -> Icon
-
-Methods:  
--- **on**: defaults to PHC-ccmd 'on' (results in imd.0.led0.on)  
--- **off**: defaults to PHC-ccmd 'off' (results in imd.0.led0.off)
-  
-Property/method override samples:  
--- Suppose you want to use a blinking led to report an alarm (provided the channel supports this command), then change the channel description to:
-
-  {"desc":"Alarm Indication","on":"blink"}
-  
-
-- **Input modules merker** (i.e. imw.0.mrk0):
-
-**A**re advertised as 'light' component with following properties and methods.
-
-Properties:  
--- **icon**: overrides the default icon linked to the entity, select one from the list found when clicking on the entity in Home Assistant dashboard -> Settings -> Icon
-
-Methods:  
--- **on**: defaults to PHC-ccmd 'on' (results in imw.0.mrk0.on)  
--- **off**: defaults to PHC-ccmd 'off' (results in imw.0.mrk0.off)
-  
-Property/method override samples:  
--- Suppose you want to turn a merker on for 25 seconds instead of permanent then change the channel description to:
-
-  {"desc":"Some Merker","on":"ontimed.25"}
-
-  
-- **Dimmer modules output/level** (i.e. dim.0.out0 or dim.0.lvl0):
-
-**A**re advertised as 'light' component.
-
-Properties:  
--- **icon**: overrides the default icon linked to the entity, select one from the list found when clicking on the entity in Home Assistant dashboard -> Settings -> Icon
-
-Methods:  
--- **on**: defaults to PHC-ccmd 'onmem' (results in dim.0.out0.onmem)  
--- **off**: defaults to PHC-ccmd 'off' (results in dim.0.out0.off)
-  
 
 ***Function Buttons***  
 Above explanations always interacted directly with a channel, but sometimes you want to trigger a function in the programmed logic of the STM or SRS.
@@ -889,9 +663,6 @@ where &lt;Device.RxTopicPfx> is defined in Configure Device -> MQTT RX Topic Pre
 
 **A**re defined on a spare/vitrual input channel and are advertised as 'button' component with following properties and methods.
 
-Properties:  
--- **icon**: overrides the default icon linked to the entity, select one from the list found when clicking on the entity in Home Assistant dashboard -> Settings -> Icon
-
 Methods:  
 -- **press**: maps to one or more PHC-ccmd's, the default is "press"
 
@@ -909,7 +680,6 @@ Pressing the 'press' button in the HA dashboard sends a MQTT publish with topic 
 
 Properties:  
 -- **dc**: overrides the default HA <a href="https://www.home-assistant.io/integrations/cover/#device-class">'device_class'</a> for the channel, this determines how the entity is represented on a dashboard: it's icon, classification, unit of measurement, ...  
--- **icon**: overrides the (device class) icon linked to the entity, select one from the list found when clicking on the entity in Home Assistant dashboard -> Settings -> Icon
 
 Methods:  
 -- **up**: must be mapped to an 'up' trigger for the shutter group, default is "up"  
@@ -935,61 +705,6 @@ and 'living.shutter.stop' to trigger the 'stop' action, we can specify this as:
 Pressing the 'up' button in the HA dashboard sends a MQTT publish with topic "&lt;Device.RxTopicPfx>/cmd/ccmd" and data "living.shutter.up"  
 Pressing the 'down' button in the HA dashboard sends a MQTT publish with topic "&lt;Device.RxTopicPfx>/cmd/ccmd" and data "living.shutter.down"  
 Pressing the 'stop' button in the HA dashboard sends a MQTT publish with topic "&lt;Device.RxTopicPfx>/cmd/ccmd" and data "living.shutter.stop"
-
-
-
-###The PHC Systen Explained
-
-The PHC (PEHA Home Control) system is a domotic system with 1 master (STM) and multiple slaves (input/output modules) that communicate over a half-duplex
-RS485 bus at 19200 baud, which is quiet slow.
-
-The reason for the low bus speed is most likely to avoid the need for bus termination and derived from that to allow many bus cabling topologies
-(line, star, combinations of...).
-
-A consequence is that communication between STM and modules needs to be limited both in size and number of messages sent.
-
-The size limit is achieved by working with binary encoded messages (opposed to text based messaging like MQTT), and even further reduced by omitting
-a start and end marker for a message. Given that an average message is 5 bytes long, adding a start and end marker byte would result in 40% overhead.
-
-To reduce the number of messages sent from modules to STM, PEHA decided that modules will need to be configured with channel/event combinations
-that function as a filter (opt-in principle).
-
-For instance: an input module checks it's inputs and finds that channel 'in0' generates the 'ingt0' event, it then looks into the configured 
-channel/event filters, and only if 'in0.ingt0' is present, will the module send this event over the bus to the STM.
-
-But how does the module get configured with these filters?
-
-When a module is powered on or restarted it knows nothing (which events to send, status of input/output channels, ...) and it does only 1 thing:
-send a 'boot' message onto the bus. The STM receives this message and will compose a 'boot config' message which includes the initial status
-of inputs/outputs and a list of channel/event combinations to be enabled for the module. The module stores this list and uses it to filter internal events
-and decide whether to send them to STM or not.
-
-But how does the STM know which module/channel/event combinations are required? Well the STM is just a dumb controller that uses an internal
-decision tree to determine which incoming event needs to trigger which action(s). It is also this internal decision tree that is used to build
-the 'boot config' message.
-
-But then again, where is this internal decision tree comming from?
-
-This is created by the System Software tool to configure your PHC project. There you will add your STM and modules, and define the interaction 
-between events (i.e. imd.0.in0.ingt0) and one or more actions (i.e. omd.0.out0.toggle). 
-
-When you transfer your project to the STM, the tool first
-combines all this programming into a binary file (.prg) which contains amongst other things the decision tree. This file is then transferred via
-the management interface to the STM, after which the STM instructs all modules to reboot and receive the new 'boot config' messages.
-
-Since the module bus is half duplex each party on the bus has to speak in turn, this is achieved by waiting for a specific period of silence on the module bus.
-
-The STM (being the master) has higher priority than modules and starts sending after 2 periods of silence while the modules start
-sending after 3 periods of silence.
-
-Furthermore, each message sent by either STM or module needs to be confirmed by the other side. So when the STM sends a message to a module, then 
-this module needs to reply with an ACK/NACK message, otherwise the STM considers it a timeout condition and will resend the message to the module
-for a limitted number of times (approx 64 times for a real STM, x for Phc2Mqtt in PassiveStmv3 mode).
-
-On the other hand, when a module sends a message to the STM, the STM shall send an ACK to the module to indicate it received the message and is handling
-it. If no timely ACK is received, the module will resend the message until it receives an ACK (if needed till hell freezes over).
-
-
 
 
 
