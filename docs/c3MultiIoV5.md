@@ -16,20 +16,18 @@ description: Phc2Mqtt v5.x.y
 | HTTP | HyperText Transfer Protocol, runs on top of TCP in a request-reponse model
 | MQTT | A compact telemetry protocol typically used in IoT applications, runs over TCP
 | PCB | Printed Circuit Board, a non-conductive material with copper patterns on 1 or 2 sides to interconnect electronic components
-| WT32 ETH01 EVO |  The ESP32 C3 single core module with Wifi and Ethernet, 4Mb/8Mb flash memory and 4Mb/8Mb PSRAM
-| MIO | The combination of the hardware and software that make up the functionality of c3MultiIo
-| Sub-system | A functional part of MIO that performs a certain task and is under supervision of MIO
+| WT32 ETH01 EVO |  The ESP32 C3 single RISC V core module with Wifi and Ethernet, 4Mb flash memory
+| c3Mio | The combination of the hardware and software that make up the functionality of c3MultiIo
+| Sub-system | A functional part of c3Mio that performs a certain task and is under supervision of c3Mio
 | NVS | Non-volatile storage, a part of memory that stores data and settings permanently, even when power fails
-| Admin State | Administrative state (enable/disable) is saved in NVS memory, the wanted running state of a sub-system after rebooting MIO  
-| Oper State | Operational state (stopped/started), this is the actual running state of a sub-system. A sub-system will be stopped when booting MIO, if the admin state is enable, then the sub-system will be started and the oper-state will become started  
+| Admin State | Administrative state (enable/disable) is saved in NVS memory, the wanted running state of a sub-system after rebooting c3Mio  
+| Oper State | Operational state (stopped/started), this is the actual running state of a sub-system. A sub-system will be stopped when booting c3Mio, if the admin state is enable, then the sub-system will be started and the oper-state will become started  
 | AP-mode | Access Point mode, the Phc2Mqtt module acts as an access point to which you can connect with a Wifi enabled PC or Smart Phone
-| STA-mode |Station mode, the Phc2Mqtt module connects to a Wifi AP as a station, you can access MIO via the WLAN network
+| STA-mode |Station mode, the Phc2Mqtt module connects to a Wifi AP as a station, you can access c3Mio via the WLAN network
 | ETH-mode | Ethernet mode, the Phc2Mqtt module connects via an ethernet link to the network
-| OTA-update | Over-The-Air, refers to firmware upgrade by simple file upload, as such you don't need to open MIO or use specialized hardware
-| Serial-update | Refers to firmware upgrade via a USB port, this requires connecting a USB cable to MIO
+| OTA-update | Over-The-Air, refers to firmware upgrade by simple file upload, as such you don't need to open c3Mio or use specialized hardware
+| Serial-update | Refers to firmware upgrade via a USB port, this requires connecting a USB cable to c3Mio
 
-##History
-Following the Phc2Mqtt project I was looking for an universal usable input/output module.
 
 ## Contributing & Support
 Any input from the users is welcome, report your problems/questions/wishes to [simonjo@telenet.be](mailto:simonjo@telenet.be)
@@ -37,14 +35,11 @@ and we (me, myself and I) will help you as soon as possible,
 
 ## Intro
 c3MultiIo is the combination of a hardware module (PCB + components) and operating software known as firmware.
-For simplicity we will furthermore refer to the c3MultiIo combination as **MIO**.
+For simplicity we will furthermore refer to the c3MultiIo combination as **c3Mio**.
 
 On the hardware side, the module is 9 MOD wide and fits in a dinrail housing. I has 2 times 8 output channels with relays that support 4A load, 
 these channels can be configured as 8 outputs (similar to omd module in PHC system) or as 4 shutter drivers (similar to JRM module in PHC system).
 There are also 16 input channels (similar to IMD module in PHC system).
-
-From version 4.2.0.0 on we introduce the Simple Rule Server daemon (SRSD), this server lets you specify JSON format rules that are triggered by
-events and which can execute one or more actions. See [Simple Rule Server](/docs/SimpleRuleServer) for details.
 
 
 ## Hardware
@@ -58,7 +53,6 @@ The top PCB is the controller consisting of a WT32-ETH01-EVO module with a singl
 <img style="float:right;width:226px;height:580px" src="../img/p2m-pcb-v1.3.jpg"></img>
 **Power PCB**  
 
-- BUS1/BUS2 are the PHC module bus connectors  
 - 2-pin header at top/center labeled 'PWR'  
 - ESP32-DevkitC with a red power LED, this is the CPU  
 - Under the DevkitC you will see the power supply  
@@ -78,7 +72,7 @@ The top PCB is the controller consisting of a WT32-ETH01-EVO module with a singl
 &nbsp;  
 &nbsp;  
 !!! warning 
-    MIO is configured by default to power from the internal power supply, 
+    c3Mio is configured by default to power from the internal power supply, 
     if you want to power it via USB you need to remove the cap from the PWR connector first (top/center on main PCB).
 
  
@@ -87,61 +81,58 @@ The top PCB is the controller consisting of a WT32-ETH01-EVO module with a singl
 Throughout the documentation you will find references to Admin-State and Oper-State.
 
 ###Admin-State
-This is the desired state of a MIO subsystem, this can be enabled or disabled. 
+This is the desired state of a c3Mio subsystem, this can be enabled or disabled. 
 When you change the Admin-State in a configuration webpage this will not take effect immediately, it requires a module reboot.
 
 ###Oper-State
-When the MIO module boots, it will start subsystems such that the subsystem Oper-State equals the Admin-State as configured.
+When the c3Mio module boots, it will start subsystems such that the subsystem Oper-State equals the Admin-State as configured.
 
 
-##First usage of MIO
-When you use MIO for the first time it will not be configured, you must first setup the network connection to make your MIO
-reachable and then do basic configuration before connecting MIO to your PHC system.
+##First usage of c3Mio
+When you use c3Mio for the first time it will not be configured, you must first setup the network connection to make your c3Mio
+reachable and then do basic configuration.
 
-###Ethernet version
-- The ethernet version of MIO will start by default in ethernet mode, just plug in the network cable and the module will receive an IP address.
-Now continue with [Finding MIO IP address](#finding-p2m-ip-address).
+###Connecting c3Mio using Ethernet
+- c3Mio will start by default in ethernet mode, just plug in the network cable and the module will receive an IP address.
+Now continue with [Finding c3Mio IP address](#finding-c3mio-ip-address).
 
 - If you don't have a wired network connection available, you can revert to AP-mode by holding down the <b>WIFI</b> button while powering the module.
-Then continue with [Connecting MIO to your Wifi network](#connecting-p2m-to-your-wifi-network).
+Then continue with [Connecting c3Mio to your Wifi network](#connecting-c3mio-to-your-wifi-network).
 
-###Connecting MIO to your Wifi network
-- An unconfigured MIO cannot connect to your Wifi network, therefore it will startup in AP-mode whereby the red LED will be on continiously.
+###Connecting c3Mio to your Wifi network
+- An unconfigured c3Mio cannot connect to your Wifi network, therefore it will startup in AP-mode whereby the red LED will be on continiously.
 
-- <b style="color:red">Note: </b>In AP-mode only the webserver will run to allow configuration of MIO.
+- <b style="color:red">Note: </b>In AP-mode only the webserver will run to allow configuration of c3Mio.
 
-- Use a Wifi enabled PC to connect to MIO's AP by looking for a network called '<b>p2m_xxxxxx</b>',
-the x's represent the lower 3 bytes of the MIO's MAC address.
+- Use a Wifi enabled PC to connect to c3Mio's AP by looking for a network called '<b>mio_xxxxxx</b>',
+the x's represent the lower 3 bytes of the c3Mio's MAC address.
 
-- Once connected to MIO's AP, use a web browser to access it on <b>192.168.4.1</b>,
+- Once connected to c3Mio's AP, use a web browser to access it on <b>192.168.4.1</b>,
 you will receive the main webpage as described in chapter 6.1.
 
 - Goto [Configure Network](#configure-network) to configure the network settings.
 
-- After you configured the network settings, reboot MIO via <b>Main Menu</b>-><b style="color:red">Reboot</b> (preferred),
+- After you configured the network settings, reboot c3Mio via <b>Main Menu</b>-><b style="color:red">Reboot</b> (preferred),
 alternatively you can press the <b>EN</b> button (less preferred).
 
-- The MIO module starts up and lights both red and blue LEDs, then connects to your network, after which both LEDs will turn off,
-MIO is now in STA-mode or ETH-mode.
+- The c3Mio module starts up and lights both red and blue LEDs, then connects to your network, after which both LEDs will turn off,
+c3Mio is now in STA-mode or ETH-mode.
 
-- MIO will try to obtain date/time from
-the Internet by means of SNTP or read it from the RTC module if one is installed.
+- c3Mio will try to obtain date/time from the Internet by means of SNTP or read it from the RTC module if one is installed.
 
 
-###Finding MIO IP address
+###Finding c3Mio IP address
 
-- Now MIO is connected to your wired/wireless network, you need to find out it's IP address.
+- Now c3Mio is connected to your wired/wireless network, you need to find out it's IP address.
 
-- If your MIO has the optional OLED display, then press button <b>B1</b> or <b>B2</b> to display MIO's IP address.
-
-- If you don't have the OLED display, you can press the <b>WIFI</b> button. Now the last number of the IP address (192.168.0.x) will be
+- Press the <b>WIFI</b> button. Now the last number of the IP address within your network (192.168.1.x) will be
 reported by means of the red and blue leds as follows:  
 - blue LED will light for 1s, after that the red LED will blink to report the hundreds
 - next blue LED lights for 1s and the red LED will blink to report the tens
 - next blue LED lights for 1s and the red LED blinks to report the units
 - finally blue LED lights for 1s to terminate the sequence
 ```
-example : IP-address = 192.168.0.105
+example : IP-address = 192.168.1.105
 
            on ----      ----    ----                  ----
 blue LED: off     ------    ----    ------------------    --
@@ -156,16 +147,16 @@ each -  : 1/4 second
 - You can also you log on to your network router to consult the list of connected clients.
 Look for an entry showing 'Espressif', enter the shown IP address in a web browser, you should see the [Main Menu](#main-menu) webpage.
 
-- As above IP address is obtained via DHCP from your network router, it may be different each time MIO reboots.
-It is preferred to assign a fixed IP address to MIO in your network router menu and save the settings.
+- As above IP address is obtained via DHCP from your network router, it may be different each time c3Mio reboots.
+It is preferred to assign a fixed IP address to c3Mio in your network router menu and save the settings.
 
-- Now reboot MIO, your network router will assign it a fixed/DHCP IP address each time MIO starts up.
+- Now reboot c3Mio, your network router will assign it a fixed/DHCP IP address each time c3Mio starts up.
 
-- Use a web browser to access MIO on the known IP address.
+- Use a web browser to access c3Mio on the known IP address.
 
 
 ###Basic configuration
-Before connecting MIO to your PHC system, it is recommended that you perform at least following configuration:  
+Before connecting c3Mio to your PHC system, it is recommended that you perform at least following configuration:  
 
 - [Configure Module](#configure-module)  
 
@@ -180,13 +171,13 @@ Before connecting MIO to your PHC system, it is recommended that you perform at 
 
 
 ##Web Interface
-Configuration and management of MIO can be done via a web interface by entering the known IP address in a browser.
+Configuration and management of c3Mio can be done via a web interface by entering the known IP address in a browser.
 
 ###Main Menu
 
 <img style="float:right;width:352px;height:294px" src="../img/mio-main-menu.jpg"></img>
 
-The homepage of MIO is the main menu as shown on the right.
+The homepage of c3Mio is the main menu as shown on the right.
 
 Click on a button to enter the related page.
 
@@ -210,73 +201,76 @@ Click on a button to enter the related configuration page.
 <img style="float:right;width:352px;height:405px" src="../img/mio-config-device.jpg"></img>
 
 - **Device Name**: Max 31 characters. Defaults to 'p2m_xxxxxx' (where xxxxxx is part of the MAC address), this name will be used throughout
-MIO for things as SSID in case of AP network mode and in HA advertising.  
+c3Mio for things as SSID in case of AP network mode and in HA advertising.  
 
-- **Web Admin Password**: Max 31 characters. You can specify a password to protect web access to MIO, in this case you need to logon to MIO
+- **Web Admin Password**: Max 31 characters. You can specify a password to protect web access to c3Mio, in this case you need to logon to c3Mio
 when prompted by the browser, the username is &#39;admin&#39; completed with the specified password.  
 
 - **MQTT RX Topic Prefix**: Max 31 characters. The MQTT client will subscribe to '&lt;rx-topic-prefix>/#' 
-to receive messages with commands for MIO.  
+to receive messages with commands for c3Mio.  
 We propose to use '&lt;alias>/m2p', where you replace &lt;alias> with a name for your house/location/device.
-Notice that 'm2p' is choosen intentionally to indicate direction, from MQTT to MIO.  
+Notice that 'm2p' is choosen intentionally to indicate direction, from MQTT to c3Mio.  
 
-- **MQTT TX Topic Prefix**: Max 31 characters. This prefix is used when MIO publishes messages to the MQTT broker.  
+- **MQTT TX Topic Prefix**: Max 31 characters. This prefix is used when c3Mio publishes messages to the MQTT broker.  
 We propose to use '&lt;alias>/p2m', where you replace &lt;alias> with a name for your house/location/device.
-Notice that 'p2m' is choosen intentionally to indicate direction, from MIO to MQTT.
+Notice that 'p2m' is choosen intentionally to indicate direction, from c3Mio to MQTT.
 By using asymetric &lt;rx-topic-prefix> and &lt;tx-topic-prefix> we can avoid receiving the own published messages to &lt;tx-topic-prefix>.
 But you can choose whatever you want.  
 
-- **MQTT Telemetry**: When enabled, MIO will periodically send MQTT telemetry messages with system vital information.  
+- **MQTT Telemetry**: When enabled, c3Mio will periodically send MQTT telemetry messages with system vital information.  
 
-- **Save**: Press this button to save settings, then [reboot](#reboot) MIO to let changes take effect.  
+- **Save**: Press this button to save settings, then [reboot](#reboot) c3Mio to let changes take effect.  
 
 
 ###Configure Network
 
-<img style="float:right;width:352px;height:304px" src="../img/mio-config-netw.jpg"></img>
+<img style="float:right;width:350px;height:400px" src="../img/mio-config-netw.jpg"></img>
 
 - **Preferred Network Mode**: Here you can select the preferred mode of network connectivity AP/STA/ETH.  
 
-AP mode: MIO will be a standalone access point with SSID set to the Device Name. You can connect to it with a Wifi enabled PC.  
+AP mode: c3Mio will be a standalone access point with SSID set to the Device Name. You can connect to it with a Wifi enabled PC.  
 
-STA mode: MIO will connect to a remote access point and will be available to the whole network. If no Remote AP SSID is specified, MIO will fallback to AP mode.  
+STA mode: c3Mio will connect to a remote access point and will be available to the whole network. If no Remote AP SSID is specified, c3Mio will fallback to AP mode.  
 
-Ethernet mode: MIO will utilise a wired connection if the hw version provides this. Otherwise it will fallback to STA mode.  
+Ethernet mode: c3Mio will utilise a wired connection if the hw version provides this. Otherwise it will fallback to STA mode.  
 
-- **Remote AP SSID/Remote AP Password**: MIO will use these credentials to connect in STA-mode to the Wifi network.
-When you leave Remote AP SSID empty, MIO will revert to AP-mode.  
+- **Remote AP1 SSID/Remote AP1 Password**: c3Mio will use these credentials to connect in STA-mode to the Wifi network.
+When you leave Remote AP SSID empty, c3Mio will revert to AP-mode.  
 
-- **Save**: Press this button to save settings, then [reboot](#reboot) MIO to let changes take effect.  
+- **Remote AP2 SSID/Remote AP2 Password**: c3Mio will use these credentials to connect in STA-mode to the Wifi network.
+When you leave Remote AP SSID empty, c3Mio will revert to AP-mode.  
+
+- **Save**: Press this button to save settings, then [reboot](#reboot) c3Mio to let changes take effect.  
 
 <b style="color:red">From v5.04.02 onwards:</b>
 Starting in version 5.04.02 you will be able to specify 2 remote AP's (SSID + password), initially the first remote AP (1) is the default.  
 
-When STA mode is selected, MIO will try to connect to the default remote AP, if this fails it will retry the connection 3x with a 20 second interval. 
+When STA mode is selected, c3Mio will try to connect to the default remote AP, if this fails it will retry the connection 3x with a 20 second interval. 
 In total this will take about 70 seconds, this should be enough in case your remote AP is restarting/rebooting.  
 
-If all retries failed AND you specified a second remote AP, then MIO will switch the default to the second remote AP and restart the connection sequence. 
+If all retries failed AND you specified a second remote AP, then c3Mio will switch the default to the second remote AP and restart the connection sequence. 
 This default is saved in NV memory.
 
 If no second remote AP is specified then the connection sequence is restarted on the existing default remote AP.  
 
 <b style="color:red">Lockout:</b>
 If you entered a wrong Remote AP SSID/Password or the remote AP fails, connecting to the remote AP will fail. 
-MIO will continiously blink the blue LED and retry connecting after 30 seconds until connection succeeds. 
-This can cause a lockout where you cannot access MIO.
+c3Mio will continiously blink the blue LED and retry connecting after 30 seconds until connection succeeds. 
+This can cause a lockout where you cannot access c3Mio.
 
 The lockout can also happen if you forgot the Web Admin Password or if you replaced your remote AP with another.  
 
 <b style="color:red">Recovery:</b>
 You can recover from this lockout by pressing and holding the <b>WIFI</b> button, then press/release the <b>EN</b> button.
-MIO will reboot, flashing blue/red LEDs simultaneous for 3 seconds to confirm the pressed <b>WIFI</b> button,
+c3Mio will reboot, flashing blue/red LEDs simultaneous for 3 seconds to confirm the pressed <b>WIFI</b> button,
 you can release the <b>WIFI</b> button by now.  
 
-MIO will boot in AP-mode and turn the red LED on to indicate this, after which you can connect to your device's AP
+c3Mio will boot in AP-mode and turn the red LED on to indicate this, after which you can connect to your device's AP
 and access it on 192.168.4.1 with a web browser without password.
-Change the Wifi settings to the correct values, save them and reboot MIO to revert to normal STA-mode operation.  
+Change the Wifi settings to the correct values, save them and reboot c3Mio to revert to normal STA-mode operation.  
 
 ###Configure Logging
-MIO has extensive logging features that enable you to monitor device behaviour, but also to give you support in case of problems.
+c3Mio has extensive logging features that enable you to monitor device behaviour, but also to give you support in case of problems.
 
 Some of them generate serious overhead so they must remain inactive as much as possible and should only be set when asked by support team.
 
@@ -289,23 +283,18 @@ To provide the usable and necessary feedback to the user we suggest below settin
 - **Web Loglevel**: Should be set to '2 Info' for normal operation,
 this logging can be observed in the [Web Console](#web-console).  
 
-- **Syslog Loglevel**: Set to '0 None' for normal operation.  
-
-- **Syslog IP Address/Syslog IP Port**: In case syslog logging is needed,
-fill out the IP address and port (default 514) of the target syslog deamon.  
-
 - **Save**: Press this button to save settings, Serial Loglevel, Web Loglevel and Syslog Loglevel changes will have immediate effect,
 the other settings require a device [reboot](#reboot) to let changes take effect.
 
 ###Configure MQTT Client
 The MQTT client is the interface to the MQTT broker (server), when enabled
-it will connect to the broker and provide a send/receive path to MIO for receiving commands
+it will connect to the broker and provide a send/receive path to c3Mio for receiving commands
 and reporting information.
 
-The MQTT client itself will not subscribe to any topic, the different sub-systems in MIO will do this
+The MQTT client itself will not subscribe to any topic, the different sub-systems in c3Mio will do this
 to suit their needs. Refer to [Configure Simple Rule Server](#configure-simple-rule-server), 6.7 and 6.8 for details.
 
-When the MQTT client receives published messages, it will offer them to the different sub-systems in MIO,
+When the MQTT client receives published messages, it will offer them to the different sub-systems in c3Mio,
 it is upto them to determine whether to use the message or not.
 &nbsp;
 
@@ -317,21 +306,21 @@ it is upto them to determine whether to use the message or not.
 
 - **User/Password**: Optional, max 31 characters. If needed to connect to the broker.  
 
-- **Keepalive Period**: Default 30s. MIO will send a ping msg every Keepalive Period seconds, this to indicate that it is still
+- **Keepalive Period**: Default 30s. c3Mio will send a ping msg every Keepalive Period seconds, this to indicate that it is still
 alive and functioning. Can range from 15 to 3600 seconds.
 
-- **LWT Topic/Msg/Qos/Retain**: Optional, Last Will and Testament configuration. When MIO crashes or looses connection to the MQTT Broker, 
-the broker will send out this message. Note however that the Broker will not notice this until it tries to send a message to MIO or until
+- **LWT Topic/Msg/Qos/Retain**: Optional, Last Will and Testament configuration. When c3Mio crashes or looses connection to the MQTT Broker, 
+the broker will send out this message. Note however that the Broker will not notice this until it tries to send a message to c3Mio or until
 the Keepalive Period expires.
 
-- **Admin State**: Specifies the desired state of the MQTT client after MIO reboot, this does not immediately change the operational state.  
+- **Admin State**: Specifies the desired state of the MQTT client after c3Mio reboot, this does not immediately change the operational state.  
 
-- **Save**: Press this button to save settings, [reboot](#reboot) MIO to let changes take effect.
+- **Save**: Press this button to save settings, [reboot](#reboot) c3Mio to let changes take effect.
 
 
 ###Configure Simple Rule Server
 The [Simple Rule Server](../SimpleRuleServer) manual gives a detailed explanation of the SRS daemon (SRSD),
-after reading it you will know that SRSD needs events to trigger rules that lead to actions, MIO provides following:  
+after reading it you will know that SRSD needs events to trigger rules that lead to actions, c3Mio provides following:  
 - HTTP events: can be initiated via: <b>http://</b>&lt;ip-address><b>/srsd?</b>&lt;query-string>  
 - MQTT events: can be initiated by publishing messages to any of below <b>RX Topic Prefixes</b>  
 - STMD events: can be initiated by enabling them in [Configure STM Reporting](#configure-stm-reporting).
@@ -341,9 +330,9 @@ after reading it you will know that SRSD needs events to trigger rules that lead
 - **RX Topic Prefixes**: Enter upto 4 topic prefixes of max 24 characters. On startup SRSD will subscribe to each '&lt;rx-topic-prefix>/#'
 to receive messages from the MQTT broker. When SRSD stops it will unsubscribe from each '&lt;rx-topic-prefix>/#'.  
 
-- **Admin State**: Specifies the desired state of the SRS daemon after MIO reboot, this does not change the operational state.  
+- **Admin State**: Specifies the desired state of the SRS daemon after c3Mio reboot, this does not change the operational state.  
 
-- **Save**: Press this button to save settings, [reboot](#reboot) MIO to let changes take effect.  
+- **Save**: Press this button to save settings, [reboot](#reboot) c3Mio to let changes take effect.  
 
 - **Start Now/Stop Now**: Using this button you can instantly change the Oper State of SRSD, this does not change the Admin State.  
 
@@ -424,7 +413,7 @@ To see the differences you can later on observe them in the [Web Console](#web-c
 
 
 ###Configure STM HA Discovery
-MIO can advertise selected PHC input/output channels to Home Assistant in an easy and repeatable way, 
+c3Mio can advertise selected PHC input/output channels to Home Assistant in an easy and repeatable way, 
 refer to [Advertising to Home Assistant](#advertising-to-home-assistant) for detailed explanation.
 
 
@@ -438,14 +427,14 @@ refer to [Advertising to Home Assistant](#advertising-to-home-assistant) for det
 
 - **Save**: Press this button to save settings.  
 
-- **Advertise Now**: Press this button to publish MIO capabilities to HA.
+- **Advertise Now**: Press this button to publish c3Mio capabilities to HA.
   Refer to [Advertising to Home Assistant](#advertising-to-home-assistant) for detailed explanation. You can also start the advertising from Webconsole using: stmd advertise
   
 
 
 
 
-###MIO Cmd Reference
+###c3Mio Cmd Reference
 
 By clicking on a hyperlink in this page you will get a list of commands applicable to the clicked item in the text area below.
 
@@ -463,8 +452,8 @@ These commands can also be executed by entering them in the Web Console command 
 
 ###Firmware Upgrade
 <img style="float:right;width:352px;height:208px" src="../img/mio-fw-upgrade.jpg"></img>
-MIO supports OTA (over-the-air) firmware upgrades, this means that you can upload a new firmware file via a webpage,
-after which MIO will execute the new firmware when it boots.
+c3Mio supports OTA (over-the-air) firmware upgrades, this means that you can upload a new firmware file via a webpage,
+after which c3Mio will execute the new firmware when it boots.
 
 From <b>Main Menu</b> select <b>Firmware Upgrade</b> and follow below instructions.  
 
@@ -474,13 +463,13 @@ From <b>Main Menu</b> select <b>Firmware Upgrade</b> and follow below instructio
 
 When confirmed the firmware file will be uploaded while showing a rotating caret/progress marker.
 
-After completion of the upload, you need to [reboot](#reboot) MIO to let changes take effect.
+After completion of the upload, you need to [reboot](#reboot) c3Mio to let changes take effect.
 
 
 
 ###Web Console
 
-The web console is the place where logging is shown and you can observe what MIO is doing in the big text window.
+The web console is the place where logging is shown and you can observe what c3Mio is doing in the big text window.
 
 The smaller window near the bottom is the command-line, you can enter commands here. Enter '?' and press &lt;enter> to get a list of commands, you can also
 enter the commands as listed in [PHC Cmd Reference](#phc-cmd-reference).
@@ -493,14 +482,14 @@ enter the commands as listed in [PHC Cmd Reference](#phc-cmd-reference).
 ###Reboot
 Clicking the <b style="color:red">Reboot</b> button will prompt you for confirmation, confirm or cancel at your will.
 
-When confirmed MIO will stop the different sub-systems in an orderly fashion and restart itself.
+When confirmed c3Mio will stop the different sub-systems in an orderly fashion and restart itself.
 
-After a few seconds the webpage will be redirected to MIO's homepage.
+After a few seconds the webpage will be redirected to c3Mio's homepage.
 
 ##Additional Info
 
 ###Advertising channels to Home Assistant
-Home Assistant (HA) is a leading automation integrator and MIO is providing an easy and repeatable way to advertise it's channels
+Home Assistant (HA) is a leading automation integrator and c3Mio is providing an easy and repeatable way to advertise it's channels
 to HA. This is done by publishing configuration data of selected channels via MQTT to the HA discovery topic.
 
 For instance, you have a 'p2mLive' which represents the live PHC system and a 'p2mTest' that is used for testing purposes (although this can also be another live system),
@@ -685,7 +674,7 @@ There are a number of commands you can specify in the command line of the Web Co
 You can also enter part of the command followed by '?' to show relevant commands
 
 Note that the 'admin.debug.*' commands should only be used based on instructions from support engineer,
-as these might induce high overhead on the functioning of MIO.
+as these might induce high overhead on the functioning of c3Mio.
 
 Commands that you can use freely are listed below, you can use a space ' ' or a dot '.' as separator between words.
 
@@ -696,10 +685,10 @@ persistent you need to execute the 'admin save' command, this will save changes 
 ```
 ? <enter>
 
-info                return general info about MIO
+info                return general info about c3Mio
 admin save          save settings to NV ram of the ESP32
-admin reboot        reboot MIO in an ordered way
-admin shutdown      stop MIO in an ordered way before power off
+admin reboot        reboot c3Mio in an ordered way
+admin shutdown      stop c3Mio in an ordered way before power off
 admin debug         report current debug settings
 admin debug reset   reset logging to default factory setting
 admin debug enable  enable a given logging source (1..63)
@@ -727,8 +716,8 @@ stmd advertise      advertise PHC components via MQTT to Home Assistant
 admin ? <enter>
 
 save                save settings to NV ram of the ESP32
-reboot              reboot MIO in an ordered way
-shutdown            stop MIO in an ordered way before power off
+reboot              reboot c3Mio in an ordered way
+shutdown            stop c3Mio in an ordered way before power off
 debug               report current debug settings
 debug reset         reset logging to default factory setting
 debug enable        enable a given logging source
