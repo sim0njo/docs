@@ -360,7 +360,7 @@ During this process SRSD will not be available, but albeit this is a very short 
 The STMD reporting sub-system is the one looking at all the binary packets that are sent over the PHC module bus it is attached to,
 and which reports them in readable format based on the module-list.
 
-<img style="float:right;width:352px;height:328px" src="../img/mio-config-modl.jpg"></img>
+<img style="float:right;width:350px;height:430px" src="../img/mio-config-modl.jpg"></img>
 
 - **Reporting Format**: The reporting format, see below.  
 
@@ -496,9 +496,6 @@ For instance, you have a 'p2mLive' which represents the live PHC system and a 'p
 this will generate different entity-id's for a similar module/channel combination. I.e. 'p2mLive_omd_0_out0' versus 'p2mTest_omd_0_out0'.
 
 
-**Which channels can be advertised?**  
-Actually any input and output channel and also function buttons.
-
 **How to enable this?**
 Via Web Console configuration commands
 
@@ -514,31 +511,43 @@ Each of these have default values that can be overridden by modifying the channe
 
 
 
-**How will channels be advertised?**
+**Advertising input channels**
 
-***Input Channels***  
-**A**re advertised as 'binary_sensor' entities, they report their state as 'on' or 'off' and are represented with the default device_class (None).
+***Reporting Channel State***  
+**I**n this case the input channel is advertised as 'binary_sensor' entity. It will no longer generate events when a connected button is pressed but will instead
+send state reports 'on' or 'off' (i.e. '&lt;tx-topic-prefix>/sta/imd.2.in2=on').
 
 Properties:  
--- **dc**: overrides the default HA <a href="https://www.home-assistant.io/integrations/binary_sensor/#device-class">device_class</a> for the channel, this determines how the entity is represented on a dashboard: it's icon, classification, unit of measurement. I.e. 'door'  
--- **icon**: overrides the (device class) icon linked to the entity, select one from the list found when clicking on the entity in Home Assistant dashboard -> Settings -> Icon. I.e. 'sdi:alarm'  
--- **invert**: inverts the interpretation of the 'on' and 'off' events, defaults to 'no invert'
+-- **name**: a quoted string that gives a meaningful name to the channel  
+-- **devcla**: overrides the default HA <a href="https://www.home-assistant.io/integrations/binary_sensor/#device-class">device_class</a> for the channel, this determines how the entity is represented on a dashboard: it's icon, classification, unit of measurement. I.e. 'door'  
+
+Web Console commands:
+```
+imd.2.in2.name "Door sensor"
+imd.2.in2.disco.sensor
+imd.2.in2.devcla.door
+```
+
+***Function Button***  
+**I**n this case the input channel is advertised as 'button' entity. It will generate events when a connected button is pressed 'on' or 'off' (i.e. '&lt;tx-topic-prefix>/evt/imd.2.in2=on').
+
+Properties:  
+-- **name**: a quoted string that gives a meaningful name to the channel  
+
+Methods:  
+-- **press**: an event string, the default is "press"
 
 
-Default state mapping per channel type:  
--- **in%**: events 'ingt0'/'ingt1'/'ingt2' report as 'on', events 'outlt1'/'outgt1'/'out' report as 'off'
-
-Property/method override samples:  
--- An input monitoring the open/close state of a door, you could change the representation to a door as follows:
-
-  {"desc":"Front Door","dc":"door"}
-
--- Similar, you can invert the on/off state determination with following construct: 
-
-  {"desc":"Front Door","dc":"door","invert":1}
+Web Console commands:
+```
+imd.2.in2.name "Door sensor"
+imd.2.in2.disco.button
+imd.2.in2.plpress "ingt2"
+```
 
 
-***Output Channels***  
+
+***Advertising Output Channels***  
 Are advertised as different entity types (light/switch/cover/...) depending on channel type, see further.
 
 They have methods (on/off,up/down/stop,...) to control the channel, where each method is linked to a default PHC-cmd as indicated per output type. This can be overridden as explained before. Make sure the overriding PHC-cmd is valid as no validation is performed, refer to [PHC Cmd Reference](#phc-cmd-reference).
@@ -585,8 +594,8 @@ Property/method override samples:
   {"desc":"Outlet 1","comp":"switch","dc":"outlet"}
 
 
-
-- **Shutter modules output** (i.e. jrm.0.out0): 
+***Advertising Shutter Channels***  
+Are advertised as different entity types (light/switch/cover/...) depending on channel type, see further.
 
 **A**re advertised as 'cover' entities with following properties and methods.
 
