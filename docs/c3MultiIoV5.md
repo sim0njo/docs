@@ -7,12 +7,6 @@ description: Phc2Mqtt v5.x.y
     You have to be willing to research and solve potential problems yourself. 
     The author has no liability, you use this hardware/software at your own risk.
 
-!!! warning 
-    When upgrading Phc2Mqtt v4.x.y.z to v5.x.y, you cannot use the OTA firmware upgrade method (uploading via Firmware Upgrade) as a different bootloader is required.
-    You need to connect P2M via a USB cable to your PC and use 'ESP Web Installer' and select the 'erase device' option before flashing the module,
-    this will completely erase the ESP32 (loosing existing configuration) and rewrite the correct bootloader, partition map and firmware image.
-    For P2M v3.x devices you will need to open the device and insert a downloader module in the ISP connector, you can use this downloader: "https://nl.aliexpress.com/item/1005006323829853.html"
-
 
 ##Abbreviations
 | Term                  | Description                            
@@ -22,27 +16,20 @@ description: Phc2Mqtt v5.x.y
 | HTTP | HyperText Transfer Protocol, runs on top of TCP in a request-reponse model
 | MQTT | A compact telemetry protocol typically used in IoT applications, runs over TCP
 | PCB | Printed Circuit Board, a non-conductive material with copper patterns on 1 or 2 sides to interconnect electronic components
-| ESP32 DevkitC-VE |  The ESP32 WROVER dual core module used on PCB v1.x/2.x, supporting Wifi, 4Mb/8Mb flash memory and 4Mb/8Mb PSRAM
-| LilyGo T-ETH Lite | The ESP32 WROVER dual core module used on PCB v3.x, supporting ethernet/Wifi, 4Mb/8Mb flash memory and 4Mb/8Mb PSRAM
-| P2M | The combination of the hardware and software that make up the functionality of Phc2Mqtt
-| Sub-system | A functional part of P2M that performs a certain task and is under supervision of P2M
+| WT32 ETH01 EVO |  The ESP32 C3 single core module with Wifi and Ethernet, 4Mb/8Mb flash memory and 4Mb/8Mb PSRAM
+| MIO | The combination of the hardware and software that make up the functionality of c3MultiIo
+| Sub-system | A functional part of MIO that performs a certain task and is under supervision of MIO
 | NVS | Non-volatile storage, a part of memory that stores data and settings permanently, even when power fails
-| Admin State | Administrative state (enable/disable) is saved in NVS memory, the wanted running state of a sub-system after rebooting P2M  
-| Oper State | Operational state (stopped/started), this is the actual running state of a sub-system. A sub-system will be stopped when booting P2M, if the admin state is enable, then the sub-system will be started and the oper-state will become started  
+| Admin State | Administrative state (enable/disable) is saved in NVS memory, the wanted running state of a sub-system after rebooting MIO  
+| Oper State | Operational state (stopped/started), this is the actual running state of a sub-system. A sub-system will be stopped when booting MIO, if the admin state is enable, then the sub-system will be started and the oper-state will become started  
 | AP-mode | Access Point mode, the Phc2Mqtt module acts as an access point to which you can connect with a Wifi enabled PC or Smart Phone
-| STA-mode |Station mode, the Phc2Mqtt module connects to a Wifi AP as a station, you can access P2M via the WLAN network
+| STA-mode |Station mode, the Phc2Mqtt module connects to a Wifi AP as a station, you can access MIO via the WLAN network
 | ETH-mode | Ethernet mode, the Phc2Mqtt module connects via an ethernet link to the network
-| OTA-update | Over-The-Air, refers to firmware upgrade by simple file upload, as such you don't need to open P2M or use specialized hardware
-| Serial-update | Refers to firmware upgrade via a USB port, this requires connecting a USB cable to P2M
+| OTA-update | Over-The-Air, refers to firmware upgrade by simple file upload, as such you don't need to open MIO or use specialized hardware
+| Serial-update | Refers to firmware upgrade via a USB port, this requires connecting a USB cable to MIO
 
 ##History
-The very beginning of this project goes back to 2005 with the Windows based WRC+iControl webinterface for PHC domotic systems.
-
-From 2007 on a move was made to support Windows and Linux with a cross platform framework that resulted in xWRC, ideal to run on a Raspberry Pi.
-
-As the Raspberry Pi does not handle power fails very well, another solution was needed in the form of an embedded system, we choose the ESP32. 
-
-In 2020, during COVID lockdown, we finally started extending the cross platform framework to FreeRTOS/ESP32 and Phc2Mqtt saw the light in early 2021.
+Following the Phc2Mqtt project I was looking for an universal usable input/output module.
 
 ## Contributing & Support
 Any input from the users is welcome, report your problems/questions/wishes to [simonjo@telenet.be](mailto:simonjo@telenet.be)
@@ -58,9 +45,6 @@ There are also 16 input channels (similar to IMD module in PHC system).
 
 From version 4.2.0.0 on we introduce the Simple Rule Server daemon (SRSD), this server lets you specify JSON format rules that are triggered by
 events and which can execute one or more actions. See [Simple Rule Server](/docs/SimpleRuleServer) for details.
-
-After the initial release of v5 firmware we decided to change the version numbering into v5.xx.yy. In v5.02.00 a full documented integration for 
-Home Assistant is provided by means of MQTT Discovery. Read section [Advertising your PHC system to Home Assistant](#advertising-your-phc-system-to-home-assistant) for details.
 
 
 ## Hardware
@@ -94,7 +78,7 @@ The top PCB is the controller consisting of a WT32-ETH01-EVO module with a singl
 &nbsp;  
 &nbsp;  
 !!! warning 
-    P2M is configured by default to power from the internal power supply, 
+    MIO is configured by default to power from the internal power supply, 
     if you want to power it via USB you need to remove the cap from the PWR connector first (top/center on main PCB).
 
  
@@ -110,45 +94,45 @@ When you change the Admin-State in a configuration webpage this will not take ef
 When the MIO module boots, it will start subsystems such that the subsystem Oper-State equals the Admin-State as configured.
 
 
-##First usage of P2M
-When you use P2M for the first time it will not be configured, you must first setup the network connection to make your P2M
-reachable and then do basic configuration before connecting P2M to your PHC system.
+##First usage of MIO
+When you use MIO for the first time it will not be configured, you must first setup the network connection to make your MIO
+reachable and then do basic configuration before connecting MIO to your PHC system.
 
 ###Ethernet version
-- The ethernet version of P2M will start by default in ethernet mode, just plug in the network cable and the module will receive an IP address.
-Now continue with [Finding P2M IP address](#finding-p2m-ip-address).
+- The ethernet version of MIO will start by default in ethernet mode, just plug in the network cable and the module will receive an IP address.
+Now continue with [Finding MIO IP address](#finding-p2m-ip-address).
 
 - If you don't have a wired network connection available, you can revert to AP-mode by holding down the <b>WIFI</b> button while powering the module.
-Then continue with [Connecting P2M to your Wifi network](#connecting-p2m-to-your-wifi-network).
+Then continue with [Connecting MIO to your Wifi network](#connecting-p2m-to-your-wifi-network).
 
-###Connecting P2M to your Wifi network
-- An unconfigured P2M cannot connect to your Wifi network, therefore it will startup in AP-mode whereby the red LED will be on continiously.
+###Connecting MIO to your Wifi network
+- An unconfigured MIO cannot connect to your Wifi network, therefore it will startup in AP-mode whereby the red LED will be on continiously.
 
-- <b style="color:red">Note: </b>In AP-mode only the webserver will run to allow configuration of P2M.
+- <b style="color:red">Note: </b>In AP-mode only the webserver will run to allow configuration of MIO.
 
-- Use a Wifi enabled PC to connect to P2M's AP by looking for a network called '<b>p2m_xxxxxx</b>',
-the x's represent the lower 3 bytes of the P2M's MAC address.
+- Use a Wifi enabled PC to connect to MIO's AP by looking for a network called '<b>p2m_xxxxxx</b>',
+the x's represent the lower 3 bytes of the MIO's MAC address.
 
-- Once connected to P2M's AP, use a web browser to access it on <b>192.168.4.1</b>,
+- Once connected to MIO's AP, use a web browser to access it on <b>192.168.4.1</b>,
 you will receive the main webpage as described in chapter 6.1.
 
 - Goto [Configure Network](#configure-network) to configure the network settings.
 
-- After you configured the network settings, reboot P2M via <b>Main Menu</b>-><b style="color:red">Reboot</b> (preferred),
+- After you configured the network settings, reboot MIO via <b>Main Menu</b>-><b style="color:red">Reboot</b> (preferred),
 alternatively you can press the <b>EN</b> button (less preferred).
 
-- The P2M module starts up and lights both red and blue LEDs, then connects to your network, after which both LEDs will turn off,
-P2M is now in STA-mode or ETH-mode.
+- The MIO module starts up and lights both red and blue LEDs, then connects to your network, after which both LEDs will turn off,
+MIO is now in STA-mode or ETH-mode.
 
-- P2M will try to obtain date/time from
+- MIO will try to obtain date/time from
 the Internet by means of SNTP or read it from the RTC module if one is installed.
 
 
-###Finding P2M IP address
+###Finding MIO IP address
 
-- Now P2M is connected to your wired/wireless network, you need to find out it's IP address.
+- Now MIO is connected to your wired/wireless network, you need to find out it's IP address.
 
-- If your P2M has the optional OLED display, then press button <b>B1</b> or <b>B2</b> to display P2M's IP address.
+- If your MIO has the optional OLED display, then press button <b>B1</b> or <b>B2</b> to display MIO's IP address.
 
 - If you don't have the OLED display, you can press the <b>WIFI</b> button. Now the last number of the IP address (192.168.0.x) will be
 reported by means of the red and blue leds as follows:  
@@ -172,16 +156,16 @@ each -  : 1/4 second
 - You can also you log on to your network router to consult the list of connected clients.
 Look for an entry showing 'Espressif', enter the shown IP address in a web browser, you should see the [Main Menu](#main-menu) webpage.
 
-- As above IP address is obtained via DHCP from your network router, it may be different each time P2M reboots.
-It is preferred to assign a fixed IP address to P2M in your network router menu and save the settings.
+- As above IP address is obtained via DHCP from your network router, it may be different each time MIO reboots.
+It is preferred to assign a fixed IP address to MIO in your network router menu and save the settings.
 
-- Now reboot P2M, your network router will assign it a fixed/DHCP IP address each time P2M starts up.
+- Now reboot MIO, your network router will assign it a fixed/DHCP IP address each time MIO starts up.
 
-- Use a web browser to access P2M on the known IP address.
+- Use a web browser to access MIO on the known IP address.
 
 
 ###Basic configuration
-Before connecting P2M to your PHC system, it is recommended that you perform at least following configuration:  
+Before connecting MIO to your PHC system, it is recommended that you perform at least following configuration:  
 
 - [Configure Module](#configure-module)  
 
@@ -196,13 +180,13 @@ Before connecting P2M to your PHC system, it is recommended that you perform at 
 
 
 ##Web Interface
-Configuration and management of P2M can be done via a web interface by entering the known IP address in a browser.
+Configuration and management of MIO can be done via a web interface by entering the known IP address in a browser.
 
 ###Main Menu
 
 <img style="float:right;width:352px;height:294px" src="../img/p2m-main-menu.jpg"></img>
 
-The homepage of P2M is the main menu as shown on the right.
+The homepage of MIO is the main menu as shown on the right.
 
 Click on a button to enter the related page.
 
@@ -226,25 +210,25 @@ Click on a button to enter the related configuration page.
 <img style="float:right;width:352px;height:405px" src="../img/p2m-config-device.jpg"></img>
 
 - **Device Name**: Max 31 characters. Defaults to 'p2m_xxxxxx' (where xxxxxx is part of the MAC address), this name will be used throughout
-P2M for things as SSID in case of AP network mode and in HA advertising.  
+MIO for things as SSID in case of AP network mode and in HA advertising.  
 
-- **Web Admin Password**: Max 31 characters. You can specify a password to protect web access to P2M, in this case you need to logon to P2M
+- **Web Admin Password**: Max 31 characters. You can specify a password to protect web access to MIO, in this case you need to logon to MIO
 when prompted by the browser, the username is &#39;admin&#39; completed with the specified password.  
 
 - **MQTT RX Topic Prefix**: Max 31 characters. The MQTT client will subscribe to '&lt;rx-topic-prefix>/#' 
-to receive messages with commands for P2M.  
+to receive messages with commands for MIO.  
 We propose to use '&lt;alias>/m2p', where you replace &lt;alias> with a name for your house/location/device.
-Notice that 'm2p' is choosen intentionally to indicate direction, from MQTT to P2M.  
+Notice that 'm2p' is choosen intentionally to indicate direction, from MQTT to MIO.  
 
-- **MQTT TX Topic Prefix**: Max 31 characters. This prefix is used when P2M publishes messages to the MQTT broker.  
+- **MQTT TX Topic Prefix**: Max 31 characters. This prefix is used when MIO publishes messages to the MQTT broker.  
 We propose to use '&lt;alias>/p2m', where you replace &lt;alias> with a name for your house/location/device.
-Notice that 'p2m' is choosen intentionally to indicate direction, from P2M to MQTT.
+Notice that 'p2m' is choosen intentionally to indicate direction, from MIO to MQTT.
 By using asymetric &lt;rx-topic-prefix> and &lt;tx-topic-prefix> we can avoid receiving the own published messages to &lt;tx-topic-prefix>.
 But you can choose whatever you want.  
 
-- **MQTT Telemetry**: When enabled, P2M will periodically send MQTT telemetry messages with system vital information.  
+- **MQTT Telemetry**: When enabled, MIO will periodically send MQTT telemetry messages with system vital information.  
 
-- **Save**: Press this button to save settings, then [reboot](#reboot) P2M to let changes take effect.  
+- **Save**: Press this button to save settings, then [reboot](#reboot) MIO to let changes take effect.  
 
 
 ###Configure Network
@@ -253,46 +237,46 @@ But you can choose whatever you want.
 
 - **Preferred Network Mode**: Here you can select the preferred mode of network connectivity AP/STA/ETH.  
 
-AP mode: P2M will be a standalone access point with SSID set to the Device Name. You can connect to it with a Wifi enabled PC.  
+AP mode: MIO will be a standalone access point with SSID set to the Device Name. You can connect to it with a Wifi enabled PC.  
 
-STA mode: P2M will connect to a remote access point and will be available to the whole network. If no Remote AP SSID is specified, P2M will fallback to AP mode.  
+STA mode: MIO will connect to a remote access point and will be available to the whole network. If no Remote AP SSID is specified, MIO will fallback to AP mode.  
 
-Ethernet mode: P2M will utilise a wired connection if the hw version provides this. Otherwise it will fallback to STA mode.  
+Ethernet mode: MIO will utilise a wired connection if the hw version provides this. Otherwise it will fallback to STA mode.  
 
-- **Remote AP SSID/Remote AP Password**: P2M will use these credentials to connect in STA-mode to the Wifi network.
-When you leave Remote AP SSID empty, P2M will revert to AP-mode.  
+- **Remote AP SSID/Remote AP Password**: MIO will use these credentials to connect in STA-mode to the Wifi network.
+When you leave Remote AP SSID empty, MIO will revert to AP-mode.  
 
-- **Save**: Press this button to save settings, then [reboot](#reboot) P2M to let changes take effect.  
+- **Save**: Press this button to save settings, then [reboot](#reboot) MIO to let changes take effect.  
 
 <b style="color:red">From v5.04.02 onwards:</b>
 Starting in version 5.04.02 you will be able to specify 2 remote AP's (SSID + password), initially the first remote AP (1) is the default.  
 
-When STA mode is selected, P2M will try to connect to the default remote AP, if this fails it will retry the connection 3x with a 20 second interval. 
+When STA mode is selected, MIO will try to connect to the default remote AP, if this fails it will retry the connection 3x with a 20 second interval. 
 In total this will take about 70 seconds, this should be enough in case your remote AP is restarting/rebooting.  
 
-If all retries failed AND you specified a second remote AP, then P2M will switch the default to the second remote AP and restart the connection sequence. 
+If all retries failed AND you specified a second remote AP, then MIO will switch the default to the second remote AP and restart the connection sequence. 
 This default is saved in NV memory.
 
 If no second remote AP is specified then the connection sequence is restarted on the existing default remote AP.  
 
 <b style="color:red">Lockout:</b>
 If you entered a wrong Remote AP SSID/Password or the remote AP fails, connecting to the remote AP will fail. 
-P2M will continiously blink the blue LED and retry connecting after 30 seconds until connection succeeds. 
-This can cause a lockout where you cannot access P2M.
+MIO will continiously blink the blue LED and retry connecting after 30 seconds until connection succeeds. 
+This can cause a lockout where you cannot access MIO.
 
 The lockout can also happen if you forgot the Web Admin Password or if you replaced your remote AP with another.  
 
 <b style="color:red">Recovery:</b>
 You can recover from this lockout by pressing and holding the <b>WIFI</b> button, then press/release the <b>EN</b> button.
-P2M will reboot, flashing blue/red LEDs simultaneous for 3 seconds to confirm the pressed <b>WIFI</b> button,
+MIO will reboot, flashing blue/red LEDs simultaneous for 3 seconds to confirm the pressed <b>WIFI</b> button,
 you can release the <b>WIFI</b> button by now.  
 
-P2M will boot in AP-mode and turn the red LED on to indicate this, after which you can connect to your device's AP
+MIO will boot in AP-mode and turn the red LED on to indicate this, after which you can connect to your device's AP
 and access it on 192.168.4.1 with a web browser without password.
-Change the Wifi settings to the correct values, save them and reboot P2M to revert to normal STA-mode operation.  
+Change the Wifi settings to the correct values, save them and reboot MIO to revert to normal STA-mode operation.  
 
 ###Configure Logging
-P2M has extensive logging features that enable you to monitor device behaviour, but also to give you support in case of problems.
+MIO has extensive logging features that enable you to monitor device behaviour, but also to give you support in case of problems.
 
 Some of them generate serious overhead so they must remain inactive as much as possible and should only be set when asked by support team.
 
@@ -315,13 +299,13 @@ the other settings require a device [reboot](#reboot) to let changes take effect
 
 ###Configure MQTT Client
 The MQTT client is the interface to the MQTT broker (server), when enabled
-it will connect to the broker and provide a send/receive path to P2M for receiving commands
+it will connect to the broker and provide a send/receive path to MIO for receiving commands
 and reporting information.
 
-The MQTT client itself will not subscribe to any topic, the different sub-systems in P2M will do this
+The MQTT client itself will not subscribe to any topic, the different sub-systems in MIO will do this
 to suit their needs. Refer to [Configure Simple Rule Server](#configure-simple-rule-server), 6.7 and 6.8 for details.
 
-When the MQTT client receives published messages, it will offer them to the different sub-systems in P2M,
+When the MQTT client receives published messages, it will offer them to the different sub-systems in MIO,
 it is upto them to determine whether to use the message or not.
 &nbsp;
 
@@ -333,21 +317,21 @@ it is upto them to determine whether to use the message or not.
 
 - **User/Password**: Optional, max 31 characters. If needed to connect to the broker.  
 
-- **Keepalive Period**: Default 30s. P2M will send a ping msg every Keepalive Period seconds, this to indicate that it is still
+- **Keepalive Period**: Default 30s. MIO will send a ping msg every Keepalive Period seconds, this to indicate that it is still
 alive and functioning. Can range from 15 to 3600 seconds.
 
-- **LWT Topic/Msg/Qos/Retain**: Optional, Last Will and Testament configuration. When P2M crashes or looses connection to the MQTT Broker, 
-the broker will send out this message. Note however that the Broker will not notice this until it tries to send a message to P2M or until
+- **LWT Topic/Msg/Qos/Retain**: Optional, Last Will and Testament configuration. When MIO crashes or looses connection to the MQTT Broker, 
+the broker will send out this message. Note however that the Broker will not notice this until it tries to send a message to MIO or until
 the Keepalive Period expires.
 
-- **Admin State**: Specifies the desired state of the MQTT client after P2M reboot, this does not immediately change the operational state.  
+- **Admin State**: Specifies the desired state of the MQTT client after MIO reboot, this does not immediately change the operational state.  
 
-- **Save**: Press this button to save settings, [reboot](#reboot) P2M to let changes take effect.
+- **Save**: Press this button to save settings, [reboot](#reboot) MIO to let changes take effect.
 
 
 ###Configure Simple Rule Server
 The [Simple Rule Server](../SimpleRuleServer) manual gives a detailed explanation of the SRS daemon (SRSD),
-after reading it you will know that SRSD needs events to trigger rules that lead to actions, P2M provides following:  
+after reading it you will know that SRSD needs events to trigger rules that lead to actions, MIO provides following:  
 - HTTP events: can be initiated via: <b>http://</b>&lt;ip-address><b>/srsd?</b>&lt;query-string>  
 - MQTT events: can be initiated by publishing messages to any of below <b>RX Topic Prefixes</b>  
 - STMD events: can be initiated by enabling them in [Configure STM Reporting](#configure-stm-reporting).
@@ -357,9 +341,9 @@ after reading it you will know that SRSD needs events to trigger rules that lead
 - **RX Topic Prefixes**: Enter upto 4 topic prefixes of max 24 characters. On startup SRSD will subscribe to each '&lt;rx-topic-prefix>/#'
 to receive messages from the MQTT broker. When SRSD stops it will unsubscribe from each '&lt;rx-topic-prefix>/#'.  
 
-- **Admin State**: Specifies the desired state of the SRS daemon after P2M reboot, this does not change the operational state.  
+- **Admin State**: Specifies the desired state of the SRS daemon after MIO reboot, this does not change the operational state.  
 
-- **Save**: Press this button to save settings, [reboot](#reboot) P2M to let changes take effect.  
+- **Save**: Press this button to save settings, [reboot](#reboot) MIO to let changes take effect.  
 
 - **Start Now/Stop Now**: Using this button you can instantly change the Oper State of SRSD, this does not change the Admin State.  
 
@@ -384,7 +368,7 @@ During this process SRSD will not be available, but albeit this is a very short 
 
 
 ###Configure PHC Interfaces
-P2M provides a number of PHC interfaces serving different purposes.
+MIO provides a number of PHC interfaces serving different purposes.
 
 <img style="float:right;width:352px;height:616px" src="../img/p2m-config-phc-itfs.jpg"></img>
 
@@ -451,7 +435,7 @@ To see the differences you can later on observe them in the [Web Console](#web-c
 
 
 ###Configure STM HA Discovery
-P2M can advertise selected PHC input/output channels to Home Assistant in an easy and repeatable way, 
+MIO can advertise selected PHC input/output channels to Home Assistant in an easy and repeatable way, 
 refer to [Advertising to Home Assistant](#advertising-to-home-assistant) for detailed explanation.
 
 Starting with v5.03.05 we removed the <b>HA Core Version</b> and <b>Discovery Mode</b> settings and always report selected channels under 1 Phc2Mqtt device container.
@@ -467,7 +451,7 @@ Starting with v5.03.05 we removed the <b>HA Core Version</b> and <b>Discovery Mo
 
 - **Save**: Press this button to save settings.  
 
-- **Advertise Now**: Press this button to publish P2M capabilities to HA.
+- **Advertise Now**: Press this button to publish MIO capabilities to HA.
   Refer to [Advertising to Home Assistant](#advertising-to-home-assistant) for detailed explanation. You can also start the advertising from Webconsole using: stmd advertise
   
 
@@ -492,8 +476,8 @@ These commands can also be executed by entering them in the Web Console command 
 
 ###Firmware Upgrade
 <img style="float:right;width:352px;height:208px" src="../img/p2m-fw-upgrade.jpg"></img>
-P2M supports OTA (over-the-air) firmware upgrades, this means that you can upload a new firmware file via a webpage,
-after which P2M will execute the new firmware when it boots.
+MIO supports OTA (over-the-air) firmware upgrades, this means that you can upload a new firmware file via a webpage,
+after which MIO will execute the new firmware when it boots.
 
 From <b>Main Menu</b> select <b>Firmware Upgrade</b> and follow below instructions.  
 
@@ -503,13 +487,13 @@ From <b>Main Menu</b> select <b>Firmware Upgrade</b> and follow below instructio
 
 When confirmed the firmware file will be uploaded while showing a rotating caret/progress marker.
 
-After completion of the upload, you need to [reboot](#reboot) P2M to let changes take effect.
+After completion of the upload, you need to [reboot](#reboot) MIO to let changes take effect.
 
 
 
 ###Web Console
 
-The web console is the place where logging is shown and you can observe what P2M is doing in the big text window.
+The web console is the place where logging is shown and you can observe what MIO is doing in the big text window.
 
 The smaller window near the bottom is the command-line, you can enter commands here. Enter '?' and press &lt;enter> to get a list of commands, you can also
 enter the commands as listed in [PHC Cmd Reference](#phc-cmd-reference).
@@ -522,9 +506,9 @@ enter the commands as listed in [PHC Cmd Reference](#phc-cmd-reference).
 ###Reboot
 Clicking the <b style="color:red">Reboot</b> button will prompt you for confirmation, confirm or cancel at your will.
 
-When confirmed P2M will stop the different sub-systems in an orderly fashion and restart itself.
+When confirmed MIO will stop the different sub-systems in an orderly fashion and restart itself.
 
-After a few seconds the webpage will be redirected to P2M's homepage.
+After a few seconds the webpage will be redirected to MIO's homepage.
 
 ##Additional Info
 
@@ -714,7 +698,7 @@ There are a number of commands you can specify in the command line of the Web Co
 You can also enter part of the command followed by '?' to show relevant commands
 
 Note that the 'admin.debug.*' commands should only be used based on instructions from support engineer,
-as these might induce high overhead on the functioning of P2M.
+as these might induce high overhead on the functioning of MIO.
 
 Commands that you can use freely are listed below, you can use a space ' ' or a dot '.' as separator between words.
 
@@ -725,10 +709,10 @@ persistent you need to execute the 'admin save' command, this will save changes 
 ```
 ? <enter>
 
-info                return general info about P2M
+info                return general info about MIO
 admin save          save settings to NV ram of the ESP32
-admin reboot        reboot P2M in an ordered way
-admin shutdown      stop P2M in an ordered way before power off
+admin reboot        reboot MIO in an ordered way
+admin shutdown      stop MIO in an ordered way before power off
 admin debug         report current debug settings
 admin debug reset   reset logging to default factory setting
 admin debug enable  enable a given logging source (1..63)
@@ -756,8 +740,8 @@ stmd advertise      advertise PHC components via MQTT to Home Assistant
 admin ? <enter>
 
 save                save settings to NV ram of the ESP32
-reboot              reboot P2M in an ordered way
-shutdown            stop P2M in an ordered way before power off
+reboot              reboot MIO in an ordered way
+shutdown            stop MIO in an ordered way before power off
 debug               report current debug settings
 debug reset         reset logging to default factory setting
 debug enable        enable a given logging source
