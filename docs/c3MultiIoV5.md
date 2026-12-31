@@ -364,12 +364,15 @@ The MQTT client will prepend '&lt;tx-topic-prefix>/' to the topic explained belo
 ###Configure middle module
 The middle module represents the 16 input channels, it is referenced as 'imd.2'. Each channel will monitor it's input and
 report events as they are detected:  
-- ingt0  button pressed
-- outlt1 button released less than 1 second after pressing it
-- ingt1  button pressed for 1 second
-- outlt2 button released less then 2 seconds after pressing it
-- ingt2  button pressed for 2 seconds
-- out    button released
+- ingt0  button pressed  
+- outlt1 button released less than 1 second after pressing it  
+- ingt1  button pressed for 1 second  
+- outlt2 button released less then 2 seconds after pressing it  
+- ingt2  button pressed for 2 seconds  
+- out    button released  
+
+Note that an in% channel advertised as binary_sensor to HA, will not send any events but instead reports status 'on' or 'off'.  
+
 
 <img style="float:right;width:350px;height:430px" src="../img/mio-config-modm.jpg"></img>
 
