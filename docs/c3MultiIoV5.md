@@ -15,14 +15,10 @@ description: c3MultiIo v5.x.y
 | TCP | Transmission Control Protocol, runs on top of IP and is a connection oriented protocol
 | HTTP | HyperText Transfer Protocol, runs on top of TCP in a request-reponse model
 | MQTT | A compact telemetry protocol typically used in IoT applications, runs over TCP
-| c3Mio | The combination of the hardware and software that make up the functionality of c3MultiIo
-| Sub-system | A functional part of c3Mio that performs a certain task and is under supervision of c3Mio
 | NVS | Non-volatile storage, a part of memory that stores data and settings permanently, even when power fails
-| Admin State | Administrative state (enable/disable) is saved in NVS memory, the wanted running state of a sub-system after rebooting c3Mio  
-| Oper State | Operational state (stopped/started), this is the actual running state of a sub-system. A sub-system will be stopped when booting c3Mio, if the admin state is enable, then the sub-system will be started and the oper-state will become started  
-| AP-mode | Access Point mode, the c3Mio module acts as an access point to which you can connect with a Wifi enabled PC or Smart Phone
-| STA-mode |Station mode, the Phc2Mqtt module connects to a Wifi AP as a station, you can access c3Mio via the WLAN network
-| ETH-mode | Ethernet mode, the Phc2Mqtt module connects via an ethernet link to the network
+| AP-mode | Access Point mode, the c3MultiIo module acts as an access point to which you can connect with a Wifi enabled PC or Smart Phone
+| STA-mode |Station mode, the c3MultiIo module connects to a Wifi AP as a station, you can access c3Mio via the WLAN network
+| ETH-mode | Ethernet mode, the c3MultiIo module connects via an ethernet link to the network
 | OTA-update | Over-The-Air, refers to firmware upgrade by simple file upload, as such you don't need to open c3Mio or use specialized hardware
 | Serial-update | Refers to firmware upgrade via a USB port, this requires connecting a USB cable to c3Mio
 
@@ -75,17 +71,6 @@ The top PCB is the controller consisting of a WT32-ETH01-EVO module with a singl
 
  
 
-##Admin-State vs Oper-State
-Throughout the documentation you will find references to Admin-State and Oper-State.
-
-###Admin-State
-This is the desired state of a c3Mio subsystem, this can be enabled or disabled. 
-When you change the Admin-State in a configuration webpage this will not take effect immediately, it requires a module reboot.
-
-###Oper-State
-When the c3Mio module boots, it will start subsystems such that the subsystem Oper-State equals the Admin-State as configured.
-
-
 ##First usage of c3Mio
 When you use c3Mio for the first time it will not be configured, you must first setup the network connection to make your c3Mio
 reachable and then do basic configuration.
@@ -94,13 +79,13 @@ reachable and then do basic configuration.
 - c3Mio will start by default in ethernet mode, just plug in the network cable and the module will receive an IP address.
 Now continue with [Finding c3Mio IP address](#finding-c3mio-ip-address).
 
-- If you don't have a wired network connection available, you can revert to AP-mode by holding down the <b>WIFI</b> button while powering the module.
+- If you don't have a wired network connection available, you can revert to AP-recovery mode by holding down the <b>WIFI</b> button while powering the module.
 Then continue with [Connecting c3Mio to your Wifi network](#connecting-c3mio-to-your-wifi-network).
 
 ###Connecting c3Mio to your Wifi network
-- An unconfigured c3Mio cannot connect to your Wifi network, therefore it will startup in AP-mode whereby the red LED will be on continiously.
+- An unconfigured c3Mio cannot connect to your Wifi network, therefore it will startup in AP-recovery mode whereby the red LED will be on continiously.
 
-- <b style="color:red">Note: </b>In AP-mode only the webserver will run to allow configuration of c3Mio.
+- <b style="color:red">Note: </b>In AP-recovery mode only the webserver will run to allow configuration of c3Mio, any password configured will not apply.
 
 - Use a Wifi enabled PC to connect to c3Mio's AP by looking for a network called '<b>mio_xxxxxx</b>',
 the x's represent the lower 3 bytes of the c3Mio's MAC address.
@@ -162,8 +147,6 @@ Before connecting c3Mio to your PHC system, it is recommended that you perform a
 
 - [Configure MQTT Client](#configure-mqtt-client)  
 
-- [Configure STM Daemon](#configure-stm-daemon) and put Admin Mode to 'Proxy' under Configuration, then press Save
-
 - Reboot the module to let changes take effect    
 
 
@@ -199,7 +182,7 @@ Click on a button to enter the related configuration page.
 <img style="float:right;width:350px;height:400px" src="../img/mio-config-device.jpg"></img>
 
 - **Device Name**: Max 31 characters. Defaults to 'mio_xxxxxx' (where xxxxxx is part of the MAC address), this name will be used throughout
-c3Mio for things as SSID in case of AP network mode and in HA advertising.  
+c3Mio for things as Wireless Client Name in case of Wifi network modes and in HA advertising.  
 
 - **Web Admin Password**: Max 31 characters. You can specify a password to protect web access to c3Mio, in this case you need to logon to c3Mio
 when prompted by the browser, the username is &#39;admin&#39; completed with the specified password.  
