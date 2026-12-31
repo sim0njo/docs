@@ -1,5 +1,5 @@
 ---
-description: Phc2Mqtt v5.x.y
+description: c3MultiIo v5.x.y
 ---
 
 !!! warning 
@@ -15,13 +15,12 @@ description: Phc2Mqtt v5.x.y
 | TCP | Transmission Control Protocol, runs on top of IP and is a connection oriented protocol
 | HTTP | HyperText Transfer Protocol, runs on top of TCP in a request-reponse model
 | MQTT | A compact telemetry protocol typically used in IoT applications, runs over TCP
-| PCB | Printed Circuit Board, a non-conductive material with copper patterns on 1 or 2 sides to interconnect electronic components
 | c3Mio | The combination of the hardware and software that make up the functionality of c3MultiIo
 | Sub-system | A functional part of c3Mio that performs a certain task and is under supervision of c3Mio
 | NVS | Non-volatile storage, a part of memory that stores data and settings permanently, even when power fails
 | Admin State | Administrative state (enable/disable) is saved in NVS memory, the wanted running state of a sub-system after rebooting c3Mio  
 | Oper State | Operational state (stopped/started), this is the actual running state of a sub-system. A sub-system will be stopped when booting c3Mio, if the admin state is enable, then the sub-system will be started and the oper-state will become started  
-| AP-mode | Access Point mode, the Phc2Mqtt module acts as an access point to which you can connect with a Wifi enabled PC or Smart Phone
+| AP-mode | Access Point mode, the c3Mio module acts as an access point to which you can connect with a Wifi enabled PC or Smart Phone
 | STA-mode |Station mode, the Phc2Mqtt module connects to a Wifi AP as a station, you can access c3Mio via the WLAN network
 | ETH-mode | Ethernet mode, the Phc2Mqtt module connects via an ethernet link to the network
 | OTA-update | Over-The-Air, refers to firmware upgrade by simple file upload, as such you don't need to open c3Mio or use specialized hardware
@@ -405,13 +404,13 @@ The MQTT client will prepend '&lt;tx-topic-prefix>/' to the topic explained belo
 
 
 ###Configure right module
-The right module supports 8 outputs that can eiter operate as 8 individual outputs or as 4 shutters, it is referred to as 'omd.0' or 'jrm.0' depending on the mode selected.
+The right module supports 8 outputs that can eiter operate as 8 individual outputs or as 4 shutters, it is referred to as 'omd.1' or 'jrm.1' depending on the mode selected.
 
 <img style="float:right;width:350px;height:430px" src="../img/mio-config-modr.jpg"></img>
 
 - **Admin State**: Enables or disables the left side output module, changing this value requires a module reboot.  
 
-- **Mode**: Select the mode in which the left output module will operate, either outputs or shutters. The address will always be 0.  
+- **Mode**: Select the mode in which the left output module will operate, either outputs or shutters. The address will always be 1.  
 
 - **Reporting Format**: The reporting format, see below.  
 
@@ -443,8 +442,8 @@ topic=cmd/<mod>.<addr>.<chan> data=<cmd> *[.<parm>]
 Examples:
 ```
 topic=evt/imd.0.in0  data=ingt0
-topic=sta/omd.0.out3 data=1
-topic=cmd/omd.0.out3 data=ontimed.300
+topic=sta/omd.0.out3 data=on
+topic=cmd/omd.0.out3 data=on.0.300
 ```
 **JSON format**: This format groups reportable items per module in JSON syntax using key/value pairs:
 ```
@@ -455,8 +454,8 @@ topic=cmd/<mod>.<addr> data={ <chan>:<cmd> *[.<parm>]           }
 Examples:
 ```
 topic=evt/imd.0 data={"in0":"ingt0"}
-topic=sta/omd.0 data={"out0":1,"out1":0,"out2":0,"out3":1,"out4":0,"out5":0,"out6":0,"out7":0}
-topic=cmd/omd.0 data={out3:ontimed.300}
+topic=sta/omd.0 data={"out0":"on","out1":"off","out2":"off","out3":"on","out4":"off","out5":"off","out6":"off","out7":"off"}
+topic=cmd/omd.0 data={out3:on.0.300}
 ```
 To see the differences you can later on observe them in the [Web Console](#web-console).  
 
@@ -477,7 +476,7 @@ refer to [Advertising to Home Assistant](#advertising-to-home-assistant) for det
 - **Save**: Press this button to save settings.  
 
 - **Advertise Now**: Press this button to publish c3Mio capabilities to HA.
-  Refer to [Advertising to Home Assistant](#advertising-to-home-assistant) for detailed explanation. You can also start the advertising from Webconsole using: stmd advertise
+  Refer to [Advertising to Home Assistant](#advertising-to-home-assistant) for detailed explanation. You can also start the advertising from Webconsole using: mio.advertise
   
 
 
@@ -660,21 +659,6 @@ You configure it by entering following JSON formatted data in the channel descri
   
 This will result in a MQTT message published to topic "&lt;Device.RxTopicPfx>/cmd/ccmd" with payload/data "&lt;PHC-cmd>*[; &lt;PHC-cmd>", 
 where &lt;Device.RxTopicPfx> is defined in Configure Device -> MQTT RX Topic Prefix.
-
-
-- **Input Buttons**:
-
-**A**re defined on a spare/vitrual input channel and are advertised as 'button' component with following properties and methods.
-
-Methods:  
--- **press**: maps to one or more PHC-ccmd's, the default is "press"
-
-Property/method override samples:  
--- A simple "AllOff" button can be defined as follows, note that the STM should have programming to handle the imd.0.in15.ingt2 command. 
-
-  {"desc":"AllOff","comp":"button","press":"imd.0.in15.ingt2"}
-
-Pressing the 'press' button in the HA dashboard sends a MQTT publish with topic "&lt;Device.RxTopicPfx>/cmd/ccmd" and data "imd.0.in15.ingt2"  
 
 
 - **Shutter Group Buttons**:
