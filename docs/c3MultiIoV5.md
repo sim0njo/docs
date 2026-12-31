@@ -208,12 +208,12 @@ when prompted by the browser, the username is &#39;admin&#39; completed with the
 
 - **MQTT RX Topic Prefix**: Max 31 characters. The MQTT client will subscribe to '&lt;rx-topic-prefix>/#' 
 to receive messages with commands for c3Mio.  
-We propose to use '&lt;alias>/m2p', where you replace &lt;alias> with a name for your house/location/device.
-Notice that 'm2p' is choosen intentionally to indicate direction, from MQTT to c3Mio.  
+We propose to use '&lt;alias>/m2mio', where you replace &lt;alias> with a name for your house/location/device.
+Notice that 'm2mio' is choosen intentionally to indicate direction, from MQTT to c3Mio.  
 
 - **MQTT TX Topic Prefix**: Max 31 characters. This prefix is used when c3Mio publishes messages to the MQTT broker.  
-We propose to use '&lt;alias>/p2m', where you replace &lt;alias> with a name for your house/location/device.
-Notice that 'p2m' is choosen intentionally to indicate direction, from c3Mio to MQTT.
+We propose to use '&lt;alias>/mio2m', where you replace &lt;alias> with a name for your house/location/device.
+Notice that 'mio2m' is choosen intentionally to indicate direction, from c3Mio to MQTT.
 By using asymetric &lt;rx-topic-prefix> and &lt;tx-topic-prefix> we can avoid receiving the own published messages to &lt;tx-topic-prefix>.
 But you can choose whatever you want.  
 
@@ -283,8 +283,7 @@ To provide the usable and necessary feedback to the user we suggest below settin
 - **Web Loglevel**: Should be set to '2 Info' for normal operation,
 this logging can be observed in the [Web Console](#web-console).  
 
-- **Save**: Press this button to save settings, Serial Loglevel, Web Loglevel and Syslog Loglevel changes will have immediate effect,
-the other settings require a device [reboot](#reboot) to let changes take effect.
+- **Save**: Press this button to save settings, changes will have immediate effect.
 
 ###Configure MQTT Client
 The MQTT client is the interface to the MQTT broker (server), when enabled
@@ -357,14 +356,65 @@ During this process SRSD will not be available, but albeit this is a very short 
 
 
 ###Configure left module
-The STMD reporting sub-system is the one looking at all the binary packets that are sent over the PHC module bus it is attached to,
-and which reports them in readable format based on the module-list.
+The left module supports 8 outputs that can eiter operate as 8 individual outputs or as 4 shutters, it is referred to as 'omd.0' or 'jrm.0' depending on the mode selected.
 
 <img style="float:right;width:350px;height:430px" src="../img/mio-config-modl.jpg"></img>
 
+- **Admin State**: Enables or disables the left side output module, changing this value requires a module reboot.  
+
+- **Mode**: Select the mode in which the left output module will operate, either outputs or shutters. The address will always be 0.  
+
 - **Reporting Format**: The reporting format, see below.  
 
-- **Data Format**: Defines how a zero or one state is reported, either binary as '0'/'1' or as boolean as 'false'/'true'.  
+- **Report To MQTT**: Enable/disable reporting via the MQTT client on a per type basis
+(boo=boot, evt=event, sta=state, cmd=command).
+
+The MQTT client will prepend '&lt;tx-topic-prefix>/' to the topic explained below.  
+
+- **Report To MQTT Retain**: Enable/disable the retain flag of the MQTT message on a per type basis
+(boo=boot, evt=event, sta=state, cmd=command).  
+
+- **Report To SRS**: Enable/disable reporting to the Simple Rule Server on a per type basis
+(boo=boot, evt=event, sta=state, cmd=command).  
+
+- **Save**: Press this button to save settings after which they take effect (no need to reboot).
+
+
+###Configure middle module
+The middle module represents the 16 input channels, it is referenced as 'imd.2'.
+
+<img style="float:right;width:350px;height:430px" src="../img/mio-config-modm.jpg"></img>
+
+- **Admin State**: Enables or disables the middle input module, changing this value requires a module reboot.  
+
+- **Mode**: Select the mode in which the middle input module will operate. The address will always be 2.  
+
+- **Reporting Format**: The reporting format, see below.  
+
+- **Report To MQTT**: Enable/disable reporting via the MQTT client on a per type basis
+(boo=boot, evt=event, sta=state, cmd=command).
+
+The MQTT client will prepend '&lt;tx-topic-prefix>/' to the topic explained below.  
+
+- **Report To MQTT Retain**: Enable/disable the retain flag of the MQTT message on a per type basis
+(boo=boot, evt=event, sta=state, cmd=command).  
+
+- **Report To SRS**: Enable/disable reporting to the Simple Rule Server on a per type basis
+(boo=boot, evt=event, sta=state, cmd=command).  
+
+- **Save**: Press this button to save settings after which they take effect (no need to reboot).
+
+
+###Configure right module
+The right module supports 8 outputs that can eiter operate as 8 individual outputs or as 4 shutters, it is referred to as 'omd.0' or 'jrm.0' depending on the mode selected.
+
+<img style="float:right;width:350px;height:430px" src="../img/mio-config-modr.jpg"></img>
+
+- **Admin State**: Enables or disables the left side output module, changing this value requires a module reboot.  
+
+- **Mode**: Select the mode in which the left output module will operate, either outputs or shutters. The address will always be 0.  
+
+- **Reporting Format**: The reporting format, see below.  
 
 - **Report To MQTT**: Enable/disable reporting via the MQTT client on a per type basis
 (boo=boot, evt=event, sta=state, cmd=command).
@@ -496,21 +546,6 @@ For instance, you have a 'p2mLive' which represents the live PHC system and a 'p
 this will generate different entity-id's for a similar module/channel combination. I.e. 'p2mLive_omd_0_out0' versus 'p2mTest_omd_0_out0'.
 
 
-**How to enable this?**
-Via Web Console configuration commands
-
-
-**What is advertised?**  
-Per channel a number of methods and/or properties are advertised.
-
-Methods are used by HA to control the channel (i.e. on/off) while properties are used by HA to represent the channel in it's dashboard(s).
-
-Each of these have default values that can be overridden by modifying the channel's 'Description' in the PHC Systemsoftware 3.x.y into a JSON formatted string like this:
-
-&nbsp;&nbsp;  {"desc":"&lt;description>","&lt;property|method>":"&lt;value>"}
-
-
-
 **Advertising input channels**
 
 ***Reporting Channel State***  
@@ -519,7 +554,7 @@ send state reports 'on' or 'off' (i.e. '&lt;tx-topic-prefix>/sta/imd.2.in2=on').
 
 Properties:  
 -- **name**: a quoted string that gives a meaningful name to the channel  
--- **devcla**: overrides the default HA <a href="https://www.home-assistant.io/integrations/binary_sensor/#device-class">device_class</a> for the channel, this determines how the entity is represented on a dashboard: it's icon, classification, unit of measurement. I.e. 'door'  
+-- **devcla**: optional, overrides the default HA <a href="https://www.home-assistant.io/integrations/binary_sensor/#device-class">device_class</a> for the channel, this determines how the entity is represented on a dashboard: it's icon, classification, unit of measurement. I.e. 'door'  
 
 Web Console commands:
 ```
@@ -529,7 +564,7 @@ imd.2.in2.devcla.door
 ```
 
 ***Function Button***  
-**I**n this case the input channel is advertised as 'button' entity. It will generate events when a connected button is pressed 'on' or 'off' (i.e. '&lt;tx-topic-prefix>/evt/imd.2.in2=on').
+**I**n this case the input channel is advertised as 'button' entity. It will generate regular events when a connected button is pressed/released (i.e. '&lt;tx-topic-prefix>/evt/imd.2.in2=ingt0').
 
 Properties:  
 -- **name**: a quoted string that gives a meaningful name to the channel  
@@ -540,7 +575,7 @@ Methods:
 
 Web Console commands:
 ```
-imd.2.in2.name "Door sensor"
+imd.2.in2.name "All Off"
 imd.2.in2.disco.button
 imd.2.in2.plpress "ingt2"
 ```
