@@ -364,12 +364,13 @@ The MQTT client will prepend '&lt;tx-topic-prefix>/' to the topic explained belo
 ###Configure middle module
 The middle module represents the 16 input channels, it is referenced as 'imd.2'. Each channel will monitor it's input and
 report events as they are detected:  
-- ingt0  button pressed  
-- outlt1 button released less than 1 second after pressing it  
-- ingt1  button pressed for 1 second  
-- outlt2 button released less then 2 seconds after pressing it  
-- ingt2  button pressed for 2 seconds  
-- out    button released  
+
+-- **ingt0**:   button pressed  
+-- **outlt1**:  button released less than 1 second after pressing it  
+-- **ingt1**:   button pressed for 1 second  
+-- **outlt2**:  button released less then 2 seconds after pressing it  
+-- **ingt2**:   button pressed for 2 seconds  
+-- **out**:     button released  
 
 Note that an in% channel advertised as binary_sensor to HA, will not send any events but instead reports status 'on' or 'off'.  
 
@@ -536,9 +537,9 @@ this will generate different entity-id's for a similar module/channel combinatio
 
 **Advertising input channels**
 
-***Reporting Channel State***  
-**I**n this case the input channel is advertised as 'binary_sensor' entity. It will no longer generate events when a connected button is pressed but will instead
-send state reports 'on' or 'off' (i.e. '&lt;tx-topic-prefix>/sta/imd.2.in2=on').
+***Tracking input state***  
+In this case the input channel is advertised as 'binary_sensor' entity. It will no longer generate events when a connected button is pressed/released
+but will instead send state reports 'on' or 'off' (i.e. '&lt;tx-topic-prefix>/sta/imd.2.in2=on').
 
 Properties:  
 -- **name**: a quoted string that gives a meaningful name to the channel  
@@ -551,15 +552,12 @@ imd.2.in2.disco.sensor
 imd.2.in2.devcla.door
 ```
 
-***Function Button***  
-**I**n this case the input channel is advertised as 'button' entity. It will generate regular events when a connected button is pressed/released (i.e. '&lt;tx-topic-prefix>/evt/imd.2.in2=ingt0').
+***As function button***  
+In this case the input channel is advertised as 'button' entity. The physcical input channel will keep generating regular events when a connected button is pressed/released (i.e. '&lt;tx-topic-prefix>/evt/imd.2.in2=ingt0'). In addition to that, a button entry is created in HA that will send and event when pressed.
 
 Properties:  
 -- **name**: a quoted string that gives a meaningful name to the channel  
-
-Methods:  
--- **press**: an event string, the default is "press"
-
+-- **plpress**: an event string, the default is "press"
 
 Web Console commands:
 ```
@@ -567,8 +565,6 @@ imd.2.in2.name "All Off"
 imd.2.in2.disco.button
 imd.2.in2.plpress "ingt2"
 ```
-
-
 
 ***Advertising Output Channels***  
 Are advertised as different entity types (light/switch/cover/...) depending on channel type, see further.
