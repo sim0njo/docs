@@ -567,30 +567,23 @@ imd.2.in2.plpress "ingt2"
 ```
 
 ***Advertising output channels***  
-Are advertised as different entity types (light/switch/cover/...) depending on channel type, see further.
 
-They have methods (on/off,up/down/stop,...) to control the channel, where each method is linked to a default PHC-cmd as indicated per output type. This can be overridden as explained before. Make sure the overriding PHC-cmd is valid as no validation is performed, refer to [PHC Cmd Reference](#phc-cmd-reference).
-
-
-- **Output modules output** (i.e. omd.0.out0): 
-
-**A**re advertised by default as 'light' entities with following properties and methods.
+***Control with state reporting***  
+In this case the output channel is advertised as 'light' entity.
 
 Properties:  
--- **icon**: overrides the default icon linked to the entity, select one from the list found when clicking on the entity in Home Assistant dashboard -> Settings -> Icon
+-- **name**: a quoted string that gives a meaningful name to the channel  
+-- **plon**: optional, overrides the default on command 'on.0.0'  
+-- **ploff**: optional, overrides the default off command 'off.0.0'
 
-Methods:  
--- **on**: defaults to PHC-cmd 'on' (results in omd.0.out0.on)  
--- **off**: defaults to PHC-cmd 'off' (results in omd.0.out0.off)
-  
-Property/method override samples:  
--- Suppose you have a stairway and want to turn the light on for 60 seconds instead of permanent then change the channel description to:
+Web Console commands:
+```
+omd.0.out2.name "Kitchen light"
+omd.0.out2.disco.light
+omd.0.out2.plon "on.0.120"
+omd.0.out2.ploff "off.0.0"
+```
 
-  {"desc":"Stairway Light","on":"ontimed.60"}
-
--- Similar you can change the icon for an output that controls a ventilator like this:
-
-  {"desc":"Bathroom Ventilator","icon":"mdi:fan"}
 
 
 **A**lternatively you can advertise an output channel as 'switch' entity
@@ -599,18 +592,6 @@ Properties:
 -- **dc**: overrides the default HA <a href="https://www.home-assistant.io/integrations/switch/#device-class">device_class</a> for the channel, this determines how the entity is represented on a dashboard: it's icon, classification, unit of measurement. I.e. 'outlet'  
 -- **icon**: overrides the default icon linked to the entity, select one from the list found when clicking on the entity in Home Assistant dashboard -> Settings -> Icon
 
-Methods:  
--- **on**: defaults to PHC-cmd 'on' (results in omd.0.out0.on)  
--- **off**: defaults to PHC-cmd 'off' (results in omd.0.out0.off)
-  
-Property/method override samples:  
--- The basic definition of a switch entity:
-
-  {"desc":"Outlet 1","comp":"switch"}
-
--- You can enhance above basic swith and display it as an outlet with following:
-
-  {"desc":"Outlet 1","comp":"switch","dc":"outlet"}
 
 
 ***Advertising shutter channels***  
@@ -621,8 +602,10 @@ In this case the shutter channel is advertised as 'cover' entity. It will show a
 Properties:  
 -- **name**: a quoted string that gives a meaningful name to the channel  
 -- **devcla**: optional, overrides the default HA <a href="https://www.home-assistant.io/integrations/cover/#device-class">device_class</a> for the channel, this determines how the entity is represented on a dashboard: it's icon, classification, unit of measurement. I.e. 'shutter'  
--- **plopen**: optional, overrides the default open command, i.e. up.10.100.0
--- **plclose**: optional, overrides the default close command, i.e. down.10.100.20
+-- **plopen**: optional, overrides the default open command 'up.10.150.0'  
+-- **plclose**: optional, overrides the default close command 'down.10.150.20'
+
+Web Console commands:
 ```
 jrm.1.out2.name "Kitchen shutter"
 jrm.1.out2.disco.cover
@@ -636,8 +619,8 @@ In this case the shutter channel is advertised as 'button' entity. It will show 
 
 Properties:  
 -- **name**: a quoted string that gives a meaningful name to the channel  
--- **plopen**: optional, overrides the default open command, i.e. up.10.100.0
--- **plclose**: optional, overrides the default close command, i.e. down.10.100.20
+-- **plopen**: optional, overrides the default open command 'up.10.150.0'  
+-- **plclose**: optional, overrides the default close command 'down.10.150.20'
 
 Web Console commands:
 ```
