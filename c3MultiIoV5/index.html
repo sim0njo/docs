@@ -1,0 +1,1664 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="c3MultiIo v5.x.y">
+      
+      
+      
+        <link rel="canonical" href="https://sim0njo.github.io/docs/c3MultiIoV5/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../img/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>c3MultiIoV5 - Jo Simons</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Barlow:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Barlow";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#abbreviations" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Jo Simons" class="md-header__button md-logo" aria-label="Jo Simons" data-md-component="logo">
+      
+  <img src="../img/home.gif" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Jo Simons
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              c3MultiIoV5
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../Phc2Mqtt/" class="md-tabs__link">
+          
+  
+  
+  Manuals
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../Downloads/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Downloads
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="http://sim0njo.github.io/install" class="md-tabs__link">
+        
+  
+  
+    
+  
+  ESP Web Installer
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Jo Simons" class="md-nav__button md-logo" aria-label="Jo Simons" data-md-component="logo">
+      
+  <img src="../img/home.gif" alt="logo">
+
+    </a>
+    Jo Simons
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manuals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Manuals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Phc2Mqtt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phc2Mqtt v4.x.y.z
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Phc2MqttV5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phc2Mqtt v5.x.y
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../PhcModules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phc Modules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SimpleRuleServer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simple Rule Server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Downloads/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Downloads
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="http://sim0njo.github.io/install" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ESP Web Installer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#abbreviations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Abbreviations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contributing-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contributing &amp; Support
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#intro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Intro
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hardware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hardware
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Hardware">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#version-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Version 1.0
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#first-usage-of-c3mio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        First usage of c3Mio
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="First usage of c3Mio">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#connecting-c3mio-using-ethernet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connecting c3Mio using Ethernet
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#connecting-c3mio-to-your-wifi-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connecting c3Mio to your Wifi network
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#finding-c3mio-ip-address" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding c3Mio IP address
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#basic-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Basic configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#web-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Web Interface
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Web Interface">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#main-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Main Menu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configure-device" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configure Device
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configure-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configure Network
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configure-logging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configure Logging
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configure-mqtt-client" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configure MQTT Client
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configure-simple-rule-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configure Simple Rule Server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configure-left-module" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configure left module
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configure-middle-module" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configure middle module
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configure-right-module" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configure right module
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configure-ha-discovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configure HA Discovery
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c3mio-cmd-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        c3Mio Cmd Reference
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#firmware-upgrade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Firmware Upgrade
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#web-console" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Web Console
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reboot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reboot
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#additional-info" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Additional Info
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Additional Info">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#advertising-channels-to-home-assistant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Advertising channels to Home Assistant
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#web-console-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Web Console Commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>c3MultiIoV5</h1>
+
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>c3MultiIo is not a commercial product and support is limited. 
+You have to be willing to research and solve potential problems yourself. 
+The author has no liability, you use this hardware/software at your own risk.</p>
+</div>
+<h2 id="abbreviations">Abbreviations<a class="headerlink" href="#abbreviations" title="Permanent link">~</a></h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IP</td>
+<td>Internet Protocol, the networking protocol that runs over Ethernet (wired) or Wifi (wireless)</td>
+</tr>
+<tr>
+<td>TCP</td>
+<td>Transmission Control Protocol, runs on top of IP and is a connection oriented protocol</td>
+</tr>
+<tr>
+<td>HTTP</td>
+<td>HyperText Transfer Protocol, runs on top of TCP in a request-reponse model</td>
+</tr>
+<tr>
+<td>MQTT</td>
+<td>A compact telemetry protocol typically used in IoT applications, runs over TCP</td>
+</tr>
+<tr>
+<td>NVS</td>
+<td>Non-volatile storage, a part of memory that stores data and settings permanently, even when power fails</td>
+</tr>
+<tr>
+<td>AP-mode</td>
+<td>Access Point mode, the c3MultiIo module acts as an access point to which you can connect with a Wifi enabled PC or Smart Phone</td>
+</tr>
+<tr>
+<td>STA-mode</td>
+<td>Station mode, the c3MultiIo module connects to a Wifi AP as a station, you can access c3Mio via the WLAN network</td>
+</tr>
+<tr>
+<td>ETH-mode</td>
+<td>Ethernet mode, the c3MultiIo module connects via an ethernet link to the network</td>
+</tr>
+<tr>
+<td>OTA-update</td>
+<td>Over-The-Air, refers to firmware upgrade by simple file upload, as such you don't need to open c3Mio or use specialized hardware</td>
+</tr>
+<tr>
+<td>Serial-update</td>
+<td>Refers to firmware upgrade via a USB port, this requires connecting a USB cable to c3Mio</td>
+</tr>
+</tbody>
+</table>
+<h2 id="contributing-support">Contributing &amp; Support<a class="headerlink" href="#contributing-support" title="Permanent link">~</a></h2>
+<p>Any input from the users is welcome, report your problems/questions/wishes to <a href="mailto:simonjo@telenet.be">simonjo@telenet.be</a>
+and we (me, myself and I) will help you as soon as possible,</p>
+<h2 id="intro">Intro<a class="headerlink" href="#intro" title="Permanent link">~</a></h2>
+<p>c3MultiIo is the combination of a hardware module (PCB + components) and operating software known as firmware.
+For simplicity we will furthermore refer to the c3MultiIo combination as <strong>c3Mio</strong>.</p>
+<p>On the hardware side, the module is 9 MOD wide and fits in a dinrail housing. I has 2 times 8 output channels with relays that support 4A load, 
+these channels can be configured as 8 outputs (similar to omd module in PHC system) or as 4 shutter drivers (similar to JRM module in PHC system).
+There are also 16 input channels (similar to IMD module in PHC system).</p>
+<h2 id="hardware">Hardware<a class="headerlink" href="#hardware" title="Permanent link">~</a></h2>
+<p>The hardware is made up of 2 PCB's, the bottom one (colored red to indicate danger) contains the power relays and the input/output drivers.</p>
+<p>The top PCB is the controller consisting of a WT32-ETH01-EVO module with a single core ESP32C3 on board.</p>
+<h3 id="version-10">Version 1.0<a class="headerlink" href="#version-10" title="Permanent link">~</a></h3>
+<p><img style="float:right;width:226px;height:580px" src="../img/p2m-pcb-v1.3.jpg"></img>
+<strong>Power PCB</strong>  </p>
+<ul>
+<li>2-pin header at top/center labeled 'PWR'  </li>
+<li>ESP32-DevkitC with a red power LED, this is the CPU  </li>
+<li>Under the DevkitC you will see the power supply  </li>
+<li>RTC is the optional realtime clock with battery  </li>
+<li>Power connector at bottom/center labeled '230V'  </li>
+<li>Pushbutton at the bottom left labeled 'WIFI'  </li>
+<li>Pushbutton at the bottom right labeled 'EN'<br />
+&nbsp;<br />
+&nbsp;<br />
+&nbsp;  </li>
+</ul>
+<p><strong>Controller PCB</strong>  </p>
+<ul>
+<li>Two buttons on the top labeled 'B1' and 'B2'  </li>
+<li>An optional OLED display (8 x 16)  </li>
+<li>Two LED's on the bottom labeled 'BLUE' and 'RED'<br />
+&nbsp;<br />
+&nbsp;  </li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>c3Mio is configured by default to power from the internal power supply, 
+if you want to power it via USB you need to remove the cap from the PWR connector first (top/center on main PCB).</p>
+</div>
+<h2 id="first-usage-of-c3mio">First usage of c3Mio<a class="headerlink" href="#first-usage-of-c3mio" title="Permanent link">~</a></h2>
+<p>When you use c3Mio for the first time it will not be configured, you must first setup the network connection to make your c3Mio
+reachable and then do basic configuration.</p>
+<h3 id="connecting-c3mio-using-ethernet">Connecting c3Mio using Ethernet<a class="headerlink" href="#connecting-c3mio-using-ethernet" title="Permanent link">~</a></h3>
+<ul>
+<li>
+<p>c3Mio will start by default in ethernet mode, just plug in the network cable and the module will receive an IP address.
+Now continue with <a href="#finding-c3mio-ip-address">Finding c3Mio IP address</a>.</p>
+</li>
+<li>
+<p>If you don't have a wired network connection available, you can revert to AP-recovery mode by holding down the <b>WIFI</b> button while powering the module.
+Then continue with <a href="#connecting-c3mio-to-your-wifi-network">Connecting c3Mio to your Wifi network</a>.</p>
+</li>
+</ul>
+<h3 id="connecting-c3mio-to-your-wifi-network">Connecting c3Mio to your Wifi network<a class="headerlink" href="#connecting-c3mio-to-your-wifi-network" title="Permanent link">~</a></h3>
+<ul>
+<li>
+<p>An unconfigured c3Mio cannot connect to your Wifi network, therefore it will startup in AP-recovery mode whereby the red LED will be on continiously.</p>
+</li>
+<li>
+<p><b style="color:red">Note: </b>In AP-recovery mode only the webserver will run to allow configuration of c3Mio, any password configured will not apply.</p>
+</li>
+<li>
+<p>Use a Wifi enabled PC to connect to c3Mio's AP by looking for a network called '<b>mio_xxxxxx</b>',
+the x's represent the lower 3 bytes of the c3Mio's MAC address.</p>
+</li>
+<li>
+<p>Once connected to c3Mio's AP, use a web browser to access it on <b>192.168.4.1</b>,
+you will receive the main webpage as described in chapter 6.1.</p>
+</li>
+<li>
+<p>Goto <a href="#configure-network">Configure Network</a> to configure the network settings.</p>
+</li>
+<li>
+<p>After you configured the network settings, reboot c3Mio via <b>Main Menu</b>-&gt;<b style="color:red">Reboot</b> (preferred),
+alternatively you can press the <b>EN</b> button (less preferred).</p>
+</li>
+<li>
+<p>The c3Mio module starts up and lights both red and blue LEDs, then connects to your network, after which both LEDs will turn off,
+c3Mio is now in STA-mode or ETH-mode.</p>
+</li>
+<li>
+<p>c3Mio will try to obtain date/time from the Internet by means of SNTP or read it from the RTC module if one is installed.</p>
+</li>
+</ul>
+<h3 id="finding-c3mio-ip-address">Finding c3Mio IP address<a class="headerlink" href="#finding-c3mio-ip-address" title="Permanent link">~</a></h3>
+<ul>
+<li>
+<p>Now c3Mio is connected to your wired/wireless network, you need to find out it's IP address.</p>
+</li>
+<li>
+<p>Press the <b>WIFI</b> button. Now the last number of the IP address within your network (192.168.1.x) will be
+reported by means of the red and blue leds as follows:  </p>
+</li>
+<li>blue LED will light for 1s, after that the red LED will blink to report the hundreds</li>
+<li>next blue LED lights for 1s and the red LED will blink to report the tens</li>
+<li>next blue LED lights for 1s and the red LED blinks to report the units</li>
+<li>
+<p>finally blue LED lights for 1s to terminate the sequence
+<div class="highlight"><pre><span></span><code>example : IP-address = 192.168.1.105
+
+           on ----      ----    ----                  ----
+blue LED: off     ------    ----    ------------------    --
+
+           on         -                 - - - - -
+red LED : off -------- ----------------- - - - - -----------
+
+each -  : 1/4 second
+</code></pre></div></p>
+</li>
+<li>
+<p>You can also you log on to your network router to consult the list of connected clients.
+Look for an entry showing 'Espressif', enter the shown IP address in a web browser, you should see the <a href="#main-menu">Main Menu</a> webpage.</p>
+</li>
+<li>
+<p>As above IP address is obtained via DHCP from your network router, it may be different each time c3Mio reboots.
+It is preferred to assign a fixed IP address to c3Mio in your network router menu and save the settings.</p>
+</li>
+<li>
+<p>Now reboot c3Mio, your network router will assign it a fixed/DHCP IP address each time c3Mio starts up.</p>
+</li>
+<li>
+<p>Use a web browser to access c3Mio on the known IP address.</p>
+</li>
+</ul>
+<h3 id="basic-configuration">Basic configuration<a class="headerlink" href="#basic-configuration" title="Permanent link">~</a></h3>
+<p>Before connecting c3Mio to your PHC system, it is recommended that you perform at least following configuration:  </p>
+<ul>
+<li>
+<p><a href="#configure-module">Configure Module</a>  </p>
+</li>
+<li>
+<p><a href="#configure-network">Configure Network</a>  </p>
+</li>
+<li>
+<p><a href="#configure-mqtt-client">Configure MQTT Client</a>  </p>
+</li>
+<li>
+<p>Reboot the module to let changes take effect    </p>
+</li>
+</ul>
+<h2 id="web-interface">Web Interface<a class="headerlink" href="#web-interface" title="Permanent link">~</a></h2>
+<p>Configuration and management of c3Mio can be done via a web interface by entering the known IP address in a browser.</p>
+<h3 id="main-menu">Main Menu<a class="headerlink" href="#main-menu" title="Permanent link">~</a></h3>
+<p><img style="float:right;width:352px;height:294px" src="../img/mio-main-menu.jpg"></img></p>
+<p>The homepage of c3Mio is the main menu as shown on the right.</p>
+<p>Click on a button to enter the related page.</p>
+<p>&nbsp;<br />
+&nbsp;<br />
+&nbsp;<br />
+&nbsp;<br />
+&nbsp;<br />
+&nbsp;<br />
+&nbsp;<br />
+&nbsp;  </p>
+<h3 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">~</a></h3>
+<p>Click on a button to enter the related configuration page.</p>
+<h3 id="configure-device">Configure Device<a class="headerlink" href="#configure-device" title="Permanent link">~</a></h3>
+<p><img style="float:right;width:350px;height:400px" src="../img/mio-config-device.jpg"></img></p>
+<ul>
+<li>
+<p><strong>Device Name</strong>: Max 31 characters. Defaults to 'mio_xxxxxx' (where xxxxxx is part of the MAC address), this name will be used throughout
+c3Mio for things as Wireless Client Name in case of Wifi network modes and in HA advertising.  </p>
+</li>
+<li>
+<p><strong>Web Admin Password</strong>: Max 31 characters. You can specify a password to protect web access to c3Mio, in this case you need to logon to c3Mio
+when prompted by the browser, the username is &#39;admin&#39; completed with the specified password.  </p>
+</li>
+<li>
+<p><strong>MQTT RX Topic Prefix</strong>: Max 31 characters. The MQTT client will subscribe to '&lt;rx-topic-prefix&gt;/#' 
+to receive messages with commands for c3Mio.<br />
+We propose to use '&lt;alias&gt;/m2mio', where you replace &lt;alias&gt; with a name for your house/location/device.
+Notice that 'm2mio' is choosen intentionally to indicate direction, from MQTT to c3Mio.  </p>
+</li>
+<li>
+<p><strong>MQTT TX Topic Prefix</strong>: Max 31 characters. This prefix is used when c3Mio publishes messages to the MQTT broker.<br />
+We propose to use '&lt;alias&gt;/mio2m', where you replace &lt;alias&gt; with a name for your house/location/device.
+Notice that 'mio2m' is choosen intentionally to indicate direction, from c3Mio to MQTT.
+By using asymetric &lt;rx-topic-prefix&gt; and &lt;tx-topic-prefix&gt; we can avoid receiving the own published messages to &lt;tx-topic-prefix&gt;.
+But you can choose whatever you want.  </p>
+</li>
+<li>
+<p><strong>MQTT Telemetry</strong>: When enabled, c3Mio will periodically send MQTT telemetry messages with system vital information.  </p>
+</li>
+<li>
+<p><strong>Save</strong>: Press this button to save settings, then <a href="#reboot">reboot</a> c3Mio to let changes take effect.  </p>
+</li>
+</ul>
+<h3 id="configure-network">Configure Network<a class="headerlink" href="#configure-network" title="Permanent link">~</a></h3>
+<p><img style="float:right;width:350px;height:400px" src="../img/mio-config-netw.jpg"></img></p>
+<ul>
+<li><strong>Preferred Network Mode</strong>: Here you can select the preferred mode of network connectivity AP/STA/ETH.  </li>
+</ul>
+<p>AP mode: c3Mio will be a standalone access point with SSID set to the Device Name. You can connect to it with a Wifi enabled PC.  </p>
+<p>STA mode: c3Mio will connect to a remote access point and will be available to the whole network. If no Remote AP SSID is specified, c3Mio will fallback to AP mode.  </p>
+<p>Ethernet mode: c3Mio will utilise a wired connection if the hw version provides this. Otherwise it will fallback to STA mode.  </p>
+<ul>
+<li>
+<p><strong>Remote AP1 SSID/Remote AP1 Password</strong>: c3Mio will use these credentials to connect in STA-mode to the Wifi network.
+When you leave Remote AP SSID empty, c3Mio will revert to AP-mode.  </p>
+</li>
+<li>
+<p><strong>Remote AP2 SSID/Remote AP2 Password</strong>: c3Mio will use these credentials to connect in STA-mode to the Wifi network.
+When you leave Remote AP SSID empty, c3Mio will revert to AP-mode.  </p>
+</li>
+<li>
+<p><strong>Save</strong>: Press this button to save settings, then <a href="#reboot">reboot</a> c3Mio to let changes take effect.  </p>
+</li>
+</ul>
+<p><b style="color:red">From v5.04.02 onwards:</b>
+Starting in version 5.04.02 you will be able to specify 2 remote AP's (SSID + password), initially the first remote AP (1) is the default.  </p>
+<p>When STA mode is selected, c3Mio will try to connect to the default remote AP, if this fails it will retry the connection 3x with a 20 second interval. 
+In total this will take about 70 seconds, this should be enough in case your remote AP is restarting/rebooting.  </p>
+<p>If all retries failed AND you specified a second remote AP, then c3Mio will switch the default to the second remote AP and restart the connection sequence. 
+This default is saved in NV memory.</p>
+<p>If no second remote AP is specified then the connection sequence is restarted on the existing default remote AP.  </p>
+<p><b style="color:red">Lockout:</b>
+If you entered a wrong Remote AP SSID/Password or the remote AP fails, connecting to the remote AP will fail. 
+c3Mio will continiously blink the blue LED and retry connecting after 30 seconds until connection succeeds. 
+This can cause a lockout where you cannot access c3Mio.</p>
+<p>The lockout can also happen if you forgot the Web Admin Password or if you replaced your remote AP with another.  </p>
+<p><b style="color:red">Recovery:</b>
+You can recover from this lockout by pressing and holding the <b>WIFI</b> button, then press/release the <b>EN</b> button.
+c3Mio will reboot, flashing blue/red LEDs simultaneous for 3 seconds to confirm the pressed <b>WIFI</b> button,
+you can release the <b>WIFI</b> button by now.  </p>
+<p>c3Mio will boot in AP-mode and turn the red LED on to indicate this, after which you can connect to your device's AP
+and access it on 192.168.4.1 with a web browser without password.
+Change the Wifi settings to the correct values, save them and reboot c3Mio to revert to normal STA-mode operation.  </p>
+<h3 id="configure-logging">Configure Logging<a class="headerlink" href="#configure-logging" title="Permanent link">~</a></h3>
+<p>c3Mio has extensive logging features that enable you to monitor device behaviour, but also to give you support in case of problems.</p>
+<p>Some of them generate serious overhead so they must remain inactive as much as possible and should only be set when asked by support engineer.</p>
+<p>To provide the usable and necessary feedback to the user we suggest below settings:</p>
+<p><img style="float:right;width:350px;height:240px" src="../img/mio-config-logr.jpg"></img></p>
+<ul>
+<li>
+<p><strong>Serial Loglevel</strong>: Set to '0 None' for normal operation, serial logging is sent over the USB connection of the ESP32 DevkitC.  </p>
+</li>
+<li>
+<p><strong>Web Loglevel</strong>: Should be set to '2 Info' for normal operation,
+this logging can be observed in the <a href="#web-console">Web Console</a>.  </p>
+</li>
+<li>
+<p><strong>Save</strong>: Press this button to save settings, changes will have immediate effect.</p>
+</li>
+</ul>
+<h3 id="configure-mqtt-client">Configure MQTT Client<a class="headerlink" href="#configure-mqtt-client" title="Permanent link">~</a></h3>
+<p>The MQTT client is the interface to the MQTT broker (server), when enabled
+it will connect to the broker and provide a send/receive path to c3Mio for receiving commands
+and reporting information.</p>
+<p>The MQTT client itself will not subscribe to any topic, the different sub-systems in c3Mio will do this
+to suit their needs. Refer to <a href="#configure-simple-rule-server">Configure Simple Rule Server</a>, 6.7 and 6.8 for details.</p>
+<p>When the MQTT client receives published messages, it will offer them to the different sub-systems in c3Mio,
+it is upto them to determine whether to use the message or not.
+&nbsp;</p>
+<p><img style="display:block;float:right;width:350px;height:715px" src="../img/mio-config-mqtc.jpg"></img>  </p>
+<ul>
+<li>
+<p><strong>Broker IP Address/Broker IP Port</strong>: Mandatory. Enter the MQTT Broker IP address and port (default 1883).  </p>
+</li>
+<li>
+<p><strong>ClientId</strong>: Required, max 24 characters. A unique name across all clients that connect to the same broker.</p>
+</li>
+<li>
+<p><strong>User/Password</strong>: Optional, max 31 characters. If needed to connect to the broker.  </p>
+</li>
+<li>
+<p><strong>Keepalive Period</strong>: Default 30s. c3Mio will send a ping msg every Keepalive Period seconds, this to indicate that it is still
+alive and functioning. Can range from 15 to 3600 seconds.</p>
+</li>
+<li>
+<p><strong>LWT Topic/Msg/Qos/Retain</strong>: Optional, Last Will and Testament configuration. When c3Mio crashes or looses connection to the MQTT Broker, 
+the broker will send out this message. Note however that the Broker will not notice this until it tries to send a message to c3Mio or until
+the Keepalive Period expires.</p>
+</li>
+<li>
+<p><strong>Admin State</strong>: Specifies the desired state of the MQTT client after c3Mio reboot, this does not immediately change the operational state.  </p>
+</li>
+<li>
+<p><strong>Save</strong>: Press this button to save settings, <a href="#reboot">reboot</a> c3Mio to let changes take effect.</p>
+</li>
+</ul>
+<h3 id="configure-simple-rule-server">Configure Simple Rule Server<a class="headerlink" href="#configure-simple-rule-server" title="Permanent link">~</a></h3>
+<p>The <a href="../SimpleRuleServer">Simple Rule Server</a> manual gives a detailed explanation of the SRS daemon (SRSD),
+after reading it you will know that SRSD needs events to trigger rules that lead to actions, c3Mio provides following:<br />
+- HTTP events: can be initiated via: <b>http://</b>&lt;ip-address&gt;<b>/srsd?</b>&lt;query-string&gt;<br />
+- MQTT events: can be initiated by publishing messages to any of below <b>RX Topic Prefixes</b><br />
+- STMD events: can be initiated by enabling them in <a href="#configure-stm-reporting">Configure STM Reporting</a>.</p>
+<p><img style="float:right;width:352px;height:584px" src="../img/mio-config-srsd.jpg"></img></p>
+<ul>
+<li>
+<p><strong>RX Topic Prefixes</strong>: Enter upto 4 topic prefixes of max 24 characters. On startup SRSD will subscribe to each '&lt;rx-topic-prefix&gt;/#'
+to receive messages from the MQTT broker. When SRSD stops it will unsubscribe from each '&lt;rx-topic-prefix&gt;/#'.  </p>
+</li>
+<li>
+<p><strong>Admin State</strong>: Specifies the desired state of the SRS daemon after c3Mio reboot, this does not change the operational state.  </p>
+</li>
+<li>
+<p><strong>Save</strong>: Press this button to save settings, <a href="#reboot">reboot</a> c3Mio to let changes take effect.  </p>
+</li>
+<li>
+<p><strong>Start Now/Stop Now</strong>: Using this button you can instantly change the Oper State of SRSD, this does not change the Admin State.  </p>
+</li>
+<li>
+<p><strong>Download Rules</strong>: Allows you to download the active rules file.  </p>
+</li>
+<li>
+<p><strong>Upload &amp; Validate New Rules</strong>: Allows you to load a new set of rules, this is a 2 step procedure.  </p>
+</li>
+</ul>
+<p>Step 1: Upload and validate the new rule file, click 'Choose File', select a file and then press <b>Start</b>.
+Now the new rule file will be uploaded to a temporary file and validated for correctness without interfering with the active rules. In a new webpage
+you will see all lines of the rule file appear with warnings (orange) or errors (red) annotated.</p>
+<p>If errors occured in the rule file, you will see only <b>Configure Simple Rule Server</b> button, correct the error in the new rule file, go back and retry upload &amp; validation.</p>
+<p>If no errors occured in the rule file, you will see <b>Configure Simple Rule Server</b> and <b>Activate New Rules</b> buttons.</p>
+<p>Step 2: If you don't want to activate the new rules then go back or press the <b>Configure Simple Rule Server</b> button.</p>
+<p>If you want to activate the new rules then press the <b>Activate New Rules</b> button,
+now the new rules will be put in service by removing the old rules and replacing them with the new rules. This is a permanent change.
+During this process SRSD will not be available, but albeit this is a very short period.</p>
+<h3 id="configure-left-module">Configure left module<a class="headerlink" href="#configure-left-module" title="Permanent link">~</a></h3>
+<p>The left module supports 8 outputs that can eiter operate as 8 individual outputs or as 4 shutters, it is referred to as 'omd.0' or 'jrm.0' depending on the mode selected.</p>
+<p><img style="float:right;width:350px;height:430px" src="../img/mio-config-modl.jpg"></img></p>
+<ul>
+<li>
+<p><strong>Admin State</strong>: Enable/disable the left side output module, changing this value requires a module reboot.  </p>
+</li>
+<li>
+<p><strong>Mode</strong>: Select the mode in which the left output module will operate, either outputs or shutters. The address will always be 0. Changing this value requires a module reboot.  </p>
+</li>
+<li>
+<p><strong>Reporting Format</strong>: The reporting format, see below.  </p>
+</li>
+<li>
+<p><strong>Report To MQTT</strong>: Enable/disable reporting via the MQTT client on a per type basis
+(boo=boot, evt=event, sta=state, cmd=command).</p>
+</li>
+</ul>
+<p>The MQTT client will prepend '&lt;tx-topic-prefix&gt;/' to the topic explained below.  </p>
+<ul>
+<li>
+<p><strong>Report To MQTT Retain</strong>: Enable/disable the retain flag of the MQTT message on a per type basis
+(boo=boot, evt=event, sta=state, cmd=command).  </p>
+</li>
+<li>
+<p><strong>Report To SRS</strong>: Enable/disable reporting to the Simple Rule Server on a per type basis
+(boo=boot, evt=event, sta=state, cmd=command).  </p>
+</li>
+<li>
+<p><strong>Save</strong>: Press this button to save settings after which they take effect (no need to reboot).</p>
+</li>
+</ul>
+<h3 id="configure-middle-module">Configure middle module<a class="headerlink" href="#configure-middle-module" title="Permanent link">~</a></h3>
+<p>The middle module represents the 16 input channels, it is referenced as 'imd.2'. Each channel will monitor it's input and
+report events as they are detected:  </p>
+<p>-- <strong>ingt0</strong>:   button pressed<br />
+-- <strong>outlt1</strong>:  button released less than 1 second after pressing it<br />
+-- <strong>ingt1</strong>:   button pressed for 1 second<br />
+-- <strong>outlt2</strong>:  button released less then 2 seconds after pressing it<br />
+-- <strong>ingt2</strong>:   button pressed for 2 seconds<br />
+-- <strong>out</strong>:     button released  </p>
+<p>Note that an in% channel advertised as binary_sensor to HA, will not send any events but instead reports status 'on' or 'off'.  </p>
+<p><img style="float:right;width:350px;height:430px" src="../img/mio-config-modm.jpg"></img></p>
+<ul>
+<li>
+<p><strong>Admin State</strong>: Enables or disables the middle input module, changing this value requires a module reboot.  </p>
+</li>
+<li>
+<p><strong>Mode</strong>: Select the mode in which the middle input module will operate. The address will always be 2.  </p>
+</li>
+<li>
+<p><strong>Reporting Format</strong>: The reporting format, see below.  </p>
+</li>
+<li>
+<p><strong>Report To MQTT</strong>: Enable/disable reporting via the MQTT client on a per type basis
+(boo=boot, evt=event, sta=state, cmd=command).</p>
+</li>
+</ul>
+<p>The MQTT client will prepend '&lt;tx-topic-prefix&gt;/' to the topic explained below.  </p>
+<ul>
+<li>
+<p><strong>Report To MQTT Retain</strong>: Enable/disable the retain flag of the MQTT message on a per type basis
+(boo=boot, evt=event, sta=state, cmd=command).  </p>
+</li>
+<li>
+<p><strong>Report To SRS</strong>: Enable/disable reporting to the Simple Rule Server on a per type basis
+(boo=boot, evt=event, sta=state, cmd=command).  </p>
+</li>
+<li>
+<p><strong>Save</strong>: Press this button to save settings after which they take effect (no need to reboot).</p>
+</li>
+</ul>
+<h3 id="configure-right-module">Configure right module<a class="headerlink" href="#configure-right-module" title="Permanent link">~</a></h3>
+<p>The right module supports 8 outputs that can eiter operate as 8 individual outputs or as 4 shutters, it is referred to as 'omd.1' or 'jrm.1' depending on the mode selected.</p>
+<p><img style="float:right;width:350px;height:430px" src="../img/mio-config-modr.jpg"></img></p>
+<ul>
+<li>
+<p><strong>Admin State</strong>: Enables or disables the left side output module, changing this value requires a module reboot.  </p>
+</li>
+<li>
+<p><strong>Mode</strong>: Select the mode in which the left output module will operate, either outputs or shutters. The address will always be 1.  </p>
+</li>
+<li>
+<p><strong>Reporting Format</strong>: The reporting format, see below.  </p>
+</li>
+<li>
+<p><strong>Report To MQTT</strong>: Enable/disable reporting via the MQTT client on a per type basis
+(boo=boot, evt=event, sta=state, cmd=command).</p>
+</li>
+</ul>
+<p>The MQTT client will prepend '&lt;tx-topic-prefix&gt;/' to the topic explained below.  </p>
+<ul>
+<li>
+<p><strong>Report To MQTT Retain</strong>: Enable/disable the retain flag of the MQTT message on a per type basis
+(boo=boot, evt=event, sta=state, cmd=command).  </p>
+</li>
+<li>
+<p><strong>Report To SRS</strong>: Enable/disable reporting to the Simple Rule Server on a per type basis
+(boo=boot, evt=event, sta=state, cmd=command).  </p>
+</li>
+<li>
+<p><strong>Save</strong>: Press this button to save settings after which they take effect (no need to reboot).</p>
+</li>
+</ul>
+<h4 id="reporting-formats">Reporting Formats<a class="headerlink" href="#reporting-formats" title="Permanent link">~</a></h4>
+<p><strong>xPhcLogd compatible</strong>: This format reports each channel change separately.</p>
+<p>This can lead to a storm of reports when requesting the status of a module, 
+for example an output module will have all 8 outputs reported, a shutter module all 4 outputs and an input module all 16 inputs.
+<div class="highlight"><pre><span></span><code>topic=evt/&lt;mod&gt;.&lt;addr&gt;.&lt;chan&gt; data=&lt;event&gt;
+topic=sta/&lt;mod&gt;.&lt;addr&gt;.&lt;chan&gt; data=&lt;state&gt;
+topic=cmd/&lt;mod&gt;.&lt;addr&gt;.&lt;chan&gt; data=&lt;cmd&gt; *[.&lt;parm&gt;]
+</code></pre></div>
+Examples:
+<div class="highlight"><pre><span></span><code>topic=evt/imd.0.in0  data=ingt0
+topic=sta/omd.0.out3 data=on
+topic=cmd/omd.0.out3 data=on.0.300
+</code></pre></div>
+<strong>JSON format</strong>: This format groups reportable items per module in JSON syntax using key/value pairs:
+<div class="highlight"><pre><span></span><code>topic=evt/&lt;mod&gt;.&lt;addr&gt; data={ &lt;chan&gt;:&lt;event&gt; *[,&lt;chan&gt;:&lt;event&gt;] }
+topic=sta/&lt;mod&gt;.&lt;addr&gt; data={ &lt;chan&gt;:&lt;state&gt; *[,&lt;chan&gt;:&lt;state&gt;] }
+topic=cmd/&lt;mod&gt;.&lt;addr&gt; data={ &lt;chan&gt;:&lt;cmd&gt; *[.&lt;parm&gt;]           }
+</code></pre></div>
+Examples:
+<div class="highlight"><pre><span></span><code>topic=evt/imd.0 data={"in0":"ingt0"}
+topic=sta/omd.0 data={"out0":"on","out1":"off","out2":"off","out3":"on","out4":"off","out5":"off","out6":"off","out7":"off"}
+topic=cmd/omd.0 data={"out3":"on.0.300"}
+</code></pre></div>
+To see the differences you can later on observe them in the <a href="#web-console">Web Console</a>.  </p>
+<h3 id="configure-ha-discovery">Configure HA Discovery<a class="headerlink" href="#configure-ha-discovery" title="Permanent link">~</a></h3>
+<p>c3Mio can advertise configured input/output channels to Home Assistant in an easy and repeatable way, 
+refer to <a href="#advertising-to-home-assistant">Advertising to Home Assistant</a> for detailed explanation.</p>
+<p><img style="float:right;width:350px;height:345px" src="../img/mio-config-ha-disco.jpg"></img></p>
+<ul>
+<li>
+<p><strong>Discovery Topic Prefix</strong>: The prefix of the topic to which to publish MQTT messages.  </p>
+</li>
+<li>
+<p><strong>Discovery Interval</strong>: The rate at which to publish advertise messages.  </p>
+</li>
+<li>
+<p><strong>Discovery Retain</strong>: Enable/disable the retain flag in the MQTT discovery messages, it is advised to enable retain.  </p>
+</li>
+<li>
+<p><strong>Save</strong>: Press this button to save settings.  </p>
+</li>
+<li>
+<p><strong>Advertise Now</strong>: Press this button to publish c3Mio capabilities to HA.
+  Refer to <a href="#advertising-to-home-assistant">Advertising to Home Assistant</a> for detailed explanation. You can also start the advertising from Webconsole using: mio.advertise</p>
+</li>
+</ul>
+<h3 id="c3mio-cmd-reference">c3Mio Cmd Reference<a class="headerlink" href="#c3mio-cmd-reference" title="Permanent link">~</a></h3>
+<p>By clicking on a hyperlink in this page you will get a list of commands applicable to the clicked item in the text area below.</p>
+<p><b style="color:red">Note:</b>
+Commands related to input (in%) channels are not available in PassiveSTMv3 mode as the STMD
+does not handle them.</p>
+<p>These commands can be executed by publishing an MQTT message to '&lt;rx-topic-prefix&gt;/cmd/ccmd' where the data part contains the commands.
+These commands can also be executed by entering them in the Web Console command line.</p>
+<p align="center">
+<img src="../img/p2m-ccmd-ref.jpg" width="980" height="610"></td>
+</p>
+
+<h3 id="firmware-upgrade">Firmware Upgrade<a class="headerlink" href="#firmware-upgrade" title="Permanent link">~</a></h3>
+<p><img style="float:right;width:352px;height:208px" src="../img/mio-fw-upgrade.jpg"></img>
+c3Mio supports OTA (over-the-air) firmware upgrades, this means that you can upload a new firmware file via a webpage,
+after which c3Mio will execute the new firmware when it boots.</p>
+<p>From <b>Main Menu</b> select <b>Firmware Upgrade</b> and follow below instructions.  </p>
+<ul>
+<li>
+<p><strong>Choose File</strong>: Press this button to select a new firmware file that is stored on your PC.  </p>
+</li>
+<li>
+<p><strong>Start Upgrade</strong>: Press this button to start the upgrade, you will be prompted to confirm or cancel this operation.</p>
+</li>
+</ul>
+<p>When confirmed the firmware file will be uploaded while showing a rotating caret/progress marker.</p>
+<p>After completion of the upload, you need to <a href="#reboot">reboot</a> c3Mio to let changes take effect.</p>
+<h3 id="web-console">Web Console<a class="headerlink" href="#web-console" title="Permanent link">~</a></h3>
+<p>The web console is the place where logging is shown and you can observe what c3Mio is doing in the big text window.</p>
+<p>The smaller window near the bottom is the command-line, you can enter commands here. Enter '?' and press &lt;enter&gt; to get a list of commands, you can also
+enter the commands as listed in <a href="#phc-cmd-reference">PHC Cmd Reference</a>.</p>
+<p align="center">
+<img src="../img/mio-web-console.jpg" width="980" height="600"></td>
+</p>
+
+<h3 id="reboot">Reboot<a class="headerlink" href="#reboot" title="Permanent link">~</a></h3>
+<p>Clicking the <b style="color:red">Reboot</b> button will prompt you for confirmation, confirm or cancel at your will.</p>
+<p>When confirmed c3Mio will stop the different sub-systems in an orderly fashion and restart itself.</p>
+<p>After a few seconds the webpage will be redirected to c3Mio's homepage.</p>
+<h2 id="additional-info">Additional Info<a class="headerlink" href="#additional-info" title="Permanent link">~</a></h2>
+<h3 id="advertising-channels-to-home-assistant">Advertising channels to Home Assistant<a class="headerlink" href="#advertising-channels-to-home-assistant" title="Permanent link">~</a></h3>
+<p>Home Assistant (HA) is a leading automation integrator and c3Mio is providing an easy and repeatable way to advertise it's channels
+to HA. This is done by publishing configuration data of selected channels via MQTT to the HA discovery topic.</p>
+<p>For instance, you have a 'p2mLive' which represents the live PHC system and a 'p2mTest' that is used for testing purposes (although this can also be another live system),
+this will generate different entity-id's for a similar module/channel combination. I.e. 'p2mLive_omd_0_out0' versus 'p2mTest_omd_0_out0'.</p>
+<p><strong>Advertising input channels</strong></p>
+<p><em><strong>Tracking input state</strong></em><br />
+In this case the input channel is advertised as 'binary_sensor' entity. It will no longer generate events when a connected button is pressed/released
+but will instead send state reports 'on' or 'off' (i.e. '&lt;tx-topic-prefix&gt;/sta/imd.2.in2=on').</p>
+<p>Properties:<br />
+-- <strong>name</strong>: a quoted string that gives a meaningful name to the channel<br />
+-- <strong>devcla</strong>: optional, overrides the default HA <a href="https://www.home-assistant.io/integrations/binary_sensor/#device-class">device_class</a> for the channel, this determines how the entity is represented on a dashboard: it's icon, classification, unit of measurement. I.e. 'door'  </p>
+<p>Web Console commands:
+<div class="highlight"><pre><span></span><code>imd.2.in2.name "Door sensor"
+imd.2.in2.disco.sensor
+imd.2.in2.devcla.door
+</code></pre></div></p>
+<p><em><strong>As function button</strong></em><br />
+In this case the input channel is advertised as 'button' entity. The physcical input channel will keep generating regular events when a connected button is pressed/released (i.e. '&lt;tx-topic-prefix&gt;/evt/imd.2.in2=ingt0'). In addition to that, a button entry is created in HA that will send and event when pressed.</p>
+<p>Properties:<br />
+-- <strong>name</strong>: a quoted string that gives a meaningful name to the channel<br />
+-- <strong>plpress</strong>: an event string, the default is "press"</p>
+<p>Web Console commands:
+<div class="highlight"><pre><span></span><code>imd.2.in2.name "All Off"
+imd.2.in2.disco.button
+imd.2.in2.plpress "ingt2"
+</code></pre></div></p>
+<p><em><strong>Advertising output channels</strong></em>  </p>
+<p><em><strong>Control with state reporting</strong></em><br />
+In this case the output channel is advertised as 'light' entity.</p>
+<p>Properties:<br />
+-- <strong>name</strong>: a quoted string that gives a meaningful name to the channel<br />
+-- <strong>plon</strong>: optional, overrides the default on command 'on.0.0'<br />
+-- <strong>ploff</strong>: optional, overrides the default off command 'off.0.0'</p>
+<p>Web Console commands:
+<div class="highlight"><pre><span></span><code>omd.0.out2.name "Kitchen light"
+omd.0.out2.disco.light
+omd.0.out2.plon "on.0.120"
+omd.0.out2.ploff "off.0.0"
+</code></pre></div></p>
+<p><strong>A</strong>lternatively you can advertise an output channel as 'switch' entity</p>
+<p>Properties:<br />
+-- <strong>dc</strong>: overrides the default HA <a href="https://www.home-assistant.io/integrations/switch/#device-class">device_class</a> for the channel, this determines how the entity is represented on a dashboard: it's icon, classification, unit of measurement. I.e. 'outlet'<br />
+-- <strong>icon</strong>: overrides the default icon linked to the entity, select one from the list found when clicking on the entity in Home Assistant dashboard -&gt; Settings -&gt; Icon</p>
+<p><em><strong>Advertising shutter channels</strong></em>  </p>
+<p><em><strong>Control with state reporting</strong></em><br />
+In this case the shutter channel is advertised as 'cover' entity. It will show an entry in HA that provides up/down/stop controls and also reports status.</p>
+<p>Properties:<br />
+-- <strong>name</strong>: a quoted string that gives a meaningful name to the channel<br />
+-- <strong>devcla</strong>: optional, overrides the default HA <a href="https://www.home-assistant.io/integrations/cover/#device-class">device_class</a> for the channel, this determines how the entity is represented on a dashboard: it's icon, classification, unit of measurement. I.e. 'shutter'<br />
+-- <strong>plopen</strong>: optional, overrides the default open command 'up.10.150.0'<br />
+-- <strong>plclose</strong>: optional, overrides the default close command 'down.10.150.20'</p>
+<p>Web Console commands:
+<div class="highlight"><pre><span></span><code>jrm.1.out2.name "Kitchen shutter"
+jrm.1.out2.disco.cover
+jrm.1.out2.devcla.shade
+jrm.1.out2.plopen "up.0.100.0"
+jrm.1.out2.plclose "up.0.100.20"
+</code></pre></div></p>
+<p><em><strong>Control without state reporting</strong></em><br />
+In this case the shutter channel is advertised as 'button' entity. It will show an entry in HA that provides up/down/stop controls but no status.</p>
+<p>Properties:<br />
+-- <strong>name</strong>: a quoted string that gives a meaningful name to the channel<br />
+-- <strong>plopen</strong>: optional, overrides the default open command 'up.10.150.0'<br />
+-- <strong>plclose</strong>: optional, overrides the default close command 'down.10.150.20'</p>
+<p>Web Console commands:
+<div class="highlight"><pre><span></span><code>jrm.1.out2.name "Kitchen shutter"
+jrm.1.out2.disco.button
+jrm.1.out2.plopen "up.0.100.0"
+jrm.1.out2.plclose "up.0.100.20"
+</code></pre></div></p>
+<h3 id="web-console-commands">Web Console Commands<a class="headerlink" href="#web-console-commands" title="Permanent link">~</a></h3>
+<p>There are a number of commands you can specify in the command line of the Web Console, press '?' and &lt;enter&gt; to get a list. 
+You can also enter part of the command followed by '?' to show relevant commands</p>
+<p>Note that the 'admin.debug.*' commands should only be used based on instructions from support engineer,
+as these might induce high overhead on the functioning of c3Mio.</p>
+<p>Commands that you can use freely are listed below, you can use a space ' ' or a dot '.' as separator between words.</p>
+<p>Executing a command can change a configuration setting, this will be done in-memory and is not persistent across module reboots. To make a change
+persistent you need to execute the 'admin save' command, this will save changes to the non-volatile-storage (NVS).</p>
+<p><div class="highlight"><pre><span></span><code>? &lt;enter&gt;
+
+info                return general info about c3Mio
+admin save          save settings to NV ram of the ESP32
+admin reboot        reboot c3Mio in an ordered way
+admin shutdown      stop c3Mio in an ordered way before power off
+admin debug         report current debug settings
+admin debug reset   reset logging to default factory setting
+admin debug enable  enable a given logging source (1..63)
+admin debug disable disable a given logging source (1..63)
+admin tz            report current timezone settings
+admin tz reset      reset the timezone parameters to default
+admin tz std        change the standard time zone, string like "UTC-1"
+admin tz dst        change the daylight saving time zone, string like "UTC-2"
+admin tz dst start  change the start of daylight saving
+admin tz dst end    change the end of daylight saving
+stats               report sub-system statistics
+stats reset         reset sub-system statistics
+mqtc                report MQTT client extra settings and statistics
+mqtc txque          set MQTT client tx-que size
+mqtc txbuf          set MQTT client tx-buffer size
+mqtc rxbuf          set MQTT client rx-buffer size
+srsd                report SRS deamon settings and statistics
+srsd state          report SRS deamon state variables
+stmd                report STM deamon settings and statistics
+stmd state          report STM deamon state data
+stmd advertise      advertise PHC components via MQTT to Home Assistant
+</code></pre></div>
+.
+<div class="highlight"><pre><span></span><code>admin ? &lt;enter&gt;
+
+save                save settings to NV ram of the ESP32
+reboot              reboot c3Mio in an ordered way
+shutdown            stop c3Mio in an ordered way before power off
+debug               report current debug settings
+debug reset         reset logging to default factory setting
+debug enable        enable a given logging source
+debug disable       disable a given logging source
+tz                  report current timezone settings
+tz reset            reset the timezone parameters to default
+tz std              change the standard time zone
+tz dst              change the daylight saving time zone
+tz dst start        change the start of daylight saving
+tz dst end          change the end of daylight saving
+</code></pre></div></p>
+<p>Some sample commands:<br />
+admin debug enable 5<br />
+admin debug disable 5<br />
+admin tz std "UTC-1"<br />
+admin tz dst "UTC-2"<br />
+admin tz dst start 3 4<br />
+admin tz dst end 10 4</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.instant", "navigation.top", "navigation.tracking"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
