@@ -566,7 +566,7 @@ imd.2.in2.disco.button
 imd.2.in2.plpress "ingt2"
 ```
 
-***Advertising Output Channels***  
+***Advertising output channels***  
 Are advertised as different entity types (light/switch/cover/...) depending on channel type, see further.
 
 They have methods (on/off,up/down/stop,...) to control the channel, where each method is linked to a default PHC-cmd as indicated per output type. This can be overridden as explained before. Make sure the overriding PHC-cmd is valid as no validation is performed, refer to [PHC Cmd Reference](#phc-cmd-reference).
@@ -613,74 +613,39 @@ Property/method override samples:
   {"desc":"Outlet 1","comp":"switch","dc":"outlet"}
 
 
-***Advertising Shutter Channels***  
-Are advertised as different entity types (light/switch/cover/...) depending on channel type, see further.
+***Advertising shutter channels***  
 
-**A**re advertised as 'cover' entities with following properties and methods.
-
-Properties:  
--- **dc**: overrides the default HA <a href="https://www.home-assistant.io/integrations/cover/#device-class">'device_class'</a> for the channel, this determines how the entity is represented on a dashboard: it's icon, classification, unit of measurement, ...  
--- **icon**: overrides the (device class) icon linked to the entity, select one from the list found when clicking on the entity in Home Assistant dashboard -> Settings -> Icon
-
-Methods:  
--- **up**: defaults to PHC-cmd 'delayedup.0.0.0.150' (results in 'jrm.0.out0.delayedup.0.0.0.150' prio=0,lock=0,delay=0,run=15s)  
--- **down**: defaults to PHC-cmd 'delayeddowntip.0.0.0.150.20' (results in 'jrm.0.out0.delayeddowntip.0.0.0.150.20' prio=0,lock=0,delay=0,run=15s,tip=2s)  
--- **stop**: defaults to PHC-cmd 'stop.0' (results in 'jrm.0.out0.stop.0' prio=0)
-
-Property/method override samples:  
--- Suppose you have a shutter in your living room that takes 20 seconds to open/close and requires 3 seconds tip time, then change the channel description to:
-
-  {"desc":"Livingroom Shutter","up":"delayedup.0.0.0.200","down":"delayeddowntip.0.0.0.200.30"}
-
-
-
-***Function Buttons***  
-Above explanations always interacted directly with a channel, but sometimes you want to trigger a function in the programmed logic of the STM or SRS.
-
-We accomodate this by means of a "button" functionaly linked to one or more PHC-cmd's when you press it in a dashboard, but without state.
-
-You configure it by entering following JSON formatted data in the channel description:
-
-  {"desc":"&lt;description>","comp":"button","&lt;method>":"&lt;PHC-cmd>*[; &lt;PHC-cmd>]"}
-  
-This will result in a MQTT message published to topic "&lt;Device.RxTopicPfx>/cmd/ccmd" with payload/data "&lt;PHC-cmd>*[; &lt;PHC-cmd>", 
-where &lt;Device.RxTopicPfx> is defined in Configure Device -> MQTT RX Topic Prefix.
-
-
-- **Shutter Group Buttons**:
-
-**A**re defined on a spare/virtual shutter channel and are advertised as 'cover' component with following properties and methods.
+***Control with state reporting***  
+In this case the shutter channel is advertised as 'cover' entity. It will show an entry in HA that provides up/down/stop controls and also reports status.
 
 Properties:  
--- **dc**: overrides the default HA <a href="https://www.home-assistant.io/integrations/cover/#device-class">'device_class'</a> for the channel, this determines how the entity is represented on a dashboard: it's icon, classification, unit of measurement, ...  
+-- **name**: a quoted string that gives a meaningful name to the channel  
+-- **devcla**: optional, overrides the default HA <a href="https://www.home-assistant.io/integrations/cover/#device-class">device_class</a> for the channel, this determines how the entity is represented on a dashboard: it's icon, classification, unit of measurement. I.e. 'shutter'  
+-- **plopen**: optional, overrides the default open command, i.e. up.10.100.0
+-- **plclose**: optional, overrides the default close command, i.e. down.10.100.20
+```
+jrm.1.out2.name "Kitchen shutter"
+jrm.1.out2.disco.cover
+jrm.1.out2.devcla.shade
+jrm.1.out2.plopen "up.0.100.0"
+jrm.1.out2.plclose "up.0.100.20"
+```
 
-Methods:  
--- **up**: must be mapped to an 'up' trigger for the shutter group, default is "up"  
--- **down**: must be mapped to a 'down' trigger for the shutter group, default is "down"  
--- **stop**: must be mapped to a 'stop' trigger for the shutter group, dfault is "stop"
+***Control without state reporting***  
+In this case the shutter channel is advertised as 'button' entity. It will show an entry in HA that provides up/down/stop controls but no status.
 
-Property/method override samples:  
--- Given a shutter group was defined in STM programming that uses 'imd.0.in9.ingt1' to trigger the 'up' action, 'imd.0.in10.ingt1' to trigger the 'down' action
-and 'imd.0.in9.ingt0' to trigger the 'stop; action, we can specify this as: 
+Properties:  
+-- **name**: a quoted string that gives a meaningful name to the channel  
+-- **plopen**: optional, overrides the default open command, i.e. up.10.100.0
+-- **plclose**: optional, overrides the default close command, i.e. down.10.100.20
 
-  {"desc":"shutterGroup","comp":"button","up":"imd.0.in9.ingt1","down":"imd.0.in10.ingt1","stop":"imd.0.in9.ingt0"}
-  
-Pressing the 'up' button in the HA dashboard sends a MQTT publish with topic "&lt;Device.RxTopicPfx>/cmd/ccmd" and data "imd.0.in9.ingt1"  
-Pressing the 'down' button in the HA dashboard sends a MQTT publish with topic "&lt;Device.RxTopicPfx>/cmd/ccmd" and data "imd.0.in10.ingt1"  
-Pressing the 'stop' button in the HA dashboard sends a MQTT publish with topic "&lt;Device.RxTopicPfx>/cmd/ccmd" and data "imd.0.in9.ingt0"
-
-&nbsp;  
--- Alternatively, given a shutter group was defined in SRS programming that uses 'living.shutter.up' to trigger the 'up' action, 'living.shutter.down' to trigger the 'down' action
-and 'living.shutter.stop' to trigger the 'stop' action, we can specify this as: 
-
-  {"desc":"shutterGroup","comp":"button","up":"living.shutter.up","down":"living.shutter.down","stop":"living.shutter.stop"}
-  
-Pressing the 'up' button in the HA dashboard sends a MQTT publish with topic "&lt;Device.RxTopicPfx>/cmd/ccmd" and data "living.shutter.up"  
-Pressing the 'down' button in the HA dashboard sends a MQTT publish with topic "&lt;Device.RxTopicPfx>/cmd/ccmd" and data "living.shutter.down"  
-Pressing the 'stop' button in the HA dashboard sends a MQTT publish with topic "&lt;Device.RxTopicPfx>/cmd/ccmd" and data "living.shutter.stop"
-
-
-
+Web Console commands:
+```
+jrm.1.out2.name "Kitchen shutter"
+jrm.1.out2.disco.button
+jrm.1.out2.plopen "up.0.100.0"
+jrm.1.out2.plclose "up.0.100.20"
+```
 
 ###Web Console Commands
 There are a number of commands you can specify in the command line of the Web Console, press '?' and &lt;enter> to get a list. 
